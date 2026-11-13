@@ -7,7 +7,8 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from .models import RunRequest, RunResponse
+from .catalog import CATALOG
+from .models import Algorithm, RunRequest, RunResponse
 from .tracer.runner import run_code
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
@@ -22,6 +23,11 @@ def run(request: RunRequest):
     # wait does not stall the event loop. The trace is returned as-is: validating
     # up to 20,000 events through Pydantic would only add latency.
     return JSONResponse(run_code(request.code))
+
+
+@app.get("/api/algorithms", response_model=list[Algorithm])
+def algorithms():
+    return CATALOG
 
 
 app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

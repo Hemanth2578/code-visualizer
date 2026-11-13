@@ -4,7 +4,32 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class Complexity(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    best: str
+    average: str
+    worst: str
+
+
+class Algorithm(BaseModel):
+    """One catalog entry. The complexities are reference values for the named
+    algorithm, not a measurement of the user's code."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    name: str
+    category: str
+    view: Literal["array", "table", "recursion", "graph", "tree"]
+    time: Complexity
+    space: str
+    note: str
+    # Variable names the view binds to when they exist in the user's code.
+    var_hints: list[str]
 
 
 class RunRequest(BaseModel):

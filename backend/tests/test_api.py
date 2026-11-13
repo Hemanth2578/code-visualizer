@@ -1,8 +1,9 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from app.catalog import CATALOG
 from app.main import app
-from app.models import RunResponse
+from app.models import Algorithm, RunResponse
 
 STDIN_MESSAGE = "Input must be defined in the code. This tool does not read stdin."
 
@@ -74,6 +75,33 @@ def test_timeout_returns_200(client, monkeypatch):
 def test_missing_code_is_422(client):
     assert client.post("/api/run", json={}).status_code == 422
     assert client.post("/api/run", json={"code": 5}).status_code == 422
+
+
+def test_algorithms_endpoint(client):
+    response = client.get("/api/algorithms")
+    assert response.status_code == 200
+    body = response.json()
+    assert len(body) == 41
+    assert [Algorithm.model_validate(item).id for item in body] == [a.id for a in CATALOG]
+    merge = next(item for item in body if item["id"] == "merge_sort")
+    assert merge == {
+        "id": "merge_sort",
+        "name": "Merge Sort",
+        "category": "Sorting & searching",
+        "view": "array",
+        "time": {"best": "O(n log n)", "average": "O(n log n)", "worst": "O(n log n)"},
+        "space": "O(n)",
+        "note": merge["note"],
+        "var_hints": ["arr", "a", "nums"],
+    }
+
+
+def test_run_request_takes_only_code(client):
+    response = client.post(
+        "/api/run", json={"code": "x = 1\n", "algorithm_id": "merge_sort", "stdin": "5"}
+    )
+    assert response.status_code == 200
+    assert response.json()["error"] is None
 
 
 def test_index_is_served(client):

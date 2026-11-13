@@ -1,0 +1,412 @@
+[
+  {
+    "id": "bubble_sort",
+    "name": "Bubble Sort",
+    "category": "Sorting & searching",
+    "view": "array",
+    "time": {"best": "O(n)", "average": "O(n²)", "worst": "O(n²)"},
+    "space": "O(1)",
+    "note": "Best case is an already sorted input, and needs the early exit when a pass makes no swaps.",
+    "var_hints": ["arr", "a", "nums"]
+  },
+  {
+    "id": "insertion_sort",
+    "name": "Insertion Sort",
+    "category": "Sorting & searching",
+    "view": "array",
+    "time": {"best": "O(n)", "average": "O(n²)", "worst": "O(n²)"},
+    "space": "O(1)",
+    "note": "Best case is an already sorted input; worst case is a reversed one.",
+    "var_hints": ["arr", "a", "nums"]
+  },
+  {
+    "id": "merge_sort",
+    "name": "Merge Sort",
+    "category": "Sorting & searching",
+    "view": "array",
+    "time": {"best": "O(n log n)", "average": "O(n log n)", "worst": "O(n log n)"},
+    "space": "O(n)",
+    "note": "Same running time on every input; the extra space is the merge buffer.",
+    "var_hints": ["arr", "a", "nums"]
+  },
+  {
+    "id": "quick_sort",
+    "name": "Quick Sort",
+    "category": "Sorting & searching",
+    "view": "array",
+    "time": {"best": "O(n log n)", "average": "O(n log n)", "worst": "O(n²)"},
+    "space": "O(log n)",
+    "note": "Worst case is a consistently bad pivot, such as a sorted input with a last-element pivot; the recursion stack then grows to O(n).",
+    "var_hints": ["arr", "a", "nums"]
+  },
+  {
+    "id": "binary_search",
+    "name": "Binary Search",
+    "category": "Sorting & searching",
+    "view": "array",
+    "time": {"best": "O(1)", "average": "O(log n)", "worst": "O(log n)"},
+    "space": "O(1)",
+    "note": "Requires a sorted array. Space is for the iterative form; the recursive form uses O(log n) stack.",
+    "var_hints": ["arr", "a", "nums"]
+  },
+  {
+    "id": "two_pointers",
+    "name": "Two Pointers",
+    "category": "Sorting & searching",
+    "view": "array",
+    "time": {"best": "O(n)", "average": "O(n)", "worst": "O(n)"},
+    "space": "O(1)",
+    "note": "For a single pass with two indices over a sorted array; sorting first costs O(n log n).",
+    "var_hints": ["arr", "nums", "a"]
+  },
+  {
+    "id": "sliding_window",
+    "name": "Sliding Window",
+    "category": "Sorting & searching",
+    "view": "array",
+    "time": {"best": "O(n)", "average": "O(n)", "worst": "O(n)"},
+    "space": "O(1)",
+    "note": "For a window that keeps a running value; a window that stores its contents needs O(k) extra space.",
+    "var_hints": ["arr", "nums", "a"]
+  },
+  {
+    "id": "fibonacci",
+    "name": "Fibonacci (memo / tabulation)",
+    "category": "DP, recursion, backtracking",
+    "view": "table",
+    "time": {"best": "O(n)", "average": "O(n)", "worst": "O(n)"},
+    "space": "O(n)",
+    "note": "Both memoization and tabulation compute each value once. Plain recursion without a memo is exponential.",
+    "var_hints": ["dp", "fib", "memo"]
+  },
+  {
+    "id": "knapsack_01",
+    "name": "0/1 Knapsack",
+    "category": "DP, recursion, backtracking",
+    "view": "table",
+    "time": {"best": "O(n·W)", "average": "O(n·W)", "worst": "O(n·W)"},
+    "space": "O(n·W)",
+    "note": "n items, capacity W, with the full 2D table. A single rolling row brings space down to O(W).",
+    "var_hints": ["dp"]
+  },
+  {
+    "id": "lcs",
+    "name": "Longest Common Subsequence",
+    "category": "DP, recursion, backtracking",
+    "view": "table",
+    "time": {"best": "O(m·n)", "average": "O(m·n)", "worst": "O(m·n)"},
+    "space": "O(m·n)",
+    "note": "m and n are the lengths of the two sequences.",
+    "var_hints": ["dp"]
+  },
+  {
+    "id": "edit_distance",
+    "name": "Edit Distance",
+    "category": "DP, recursion, backtracking",
+    "view": "table",
+    "time": {"best": "O(m·n)", "average": "O(m·n)", "worst": "O(m·n)"},
+    "space": "O(m·n)",
+    "note": "m and n are the lengths of the two strings.",
+    "var_hints": ["dp"]
+  },
+  {
+    "id": "coin_change",
+    "name": "Coin Change",
+    "category": "DP, recursion, backtracking",
+    "view": "table",
+    "time": {"best": "O(amount·coins)", "average": "O(amount·coins)", "worst": "O(amount·coins)"},
+    "space": "O(amount)",
+    "note": "Fewest coins to make the amount, with a 1D table indexed by amount.",
+    "var_hints": ["dp"]
+  },
+  {
+    "id": "lis",
+    "name": "Longest Increasing Subsequence",
+    "category": "DP, recursion, backtracking",
+    "view": "table",
+    "time": {"best": "O(n²)", "average": "O(n²)", "worst": "O(n²)"},
+    "space": "O(n)",
+    "note": "The classic DP. The patience-sorting version with binary search runs in O(n log n).",
+    "var_hints": ["dp", "lis"]
+  },
+  {
+    "id": "n_queens",
+    "name": "N-Queens",
+    "category": "DP, recursion, backtracking",
+    "view": "recursion",
+    "time": {"best": "O(n!)", "average": "O(n!)", "worst": "O(n!)"},
+    "space": "O(n)",
+    "note": "Backtracking over one queen per row; O(n!) is an upper bound, and pruning cuts it in practice.",
+    "var_hints": []
+  },
+  {
+    "id": "subsets",
+    "name": "Subsets",
+    "category": "DP, recursion, backtracking",
+    "view": "recursion",
+    "time": {"best": "O(n·2ⁿ)", "average": "O(n·2ⁿ)", "worst": "O(n·2ⁿ)"},
+    "space": "O(n)",
+    "note": "2ⁿ subsets, each copied in O(n). Space is the recursion depth, not counting the output.",
+    "var_hints": []
+  },
+  {
+    "id": "bfs",
+    "name": "Breadth-First Search",
+    "category": "Graphs",
+    "view": "graph",
+    "time": {"best": "O(V + E)", "average": "O(V + E)", "worst": "O(V + E)"},
+    "space": "O(V)",
+    "note": "With an adjacency list. Space is the queue and the visited set.",
+    "var_hints": ["graph", "adj", "g"]
+  },
+  {
+    "id": "dfs",
+    "name": "Depth-First Search",
+    "category": "Graphs",
+    "view": "graph",
+    "time": {"best": "O(V + E)", "average": "O(V + E)", "worst": "O(V + E)"},
+    "space": "O(V)",
+    "note": "With an adjacency list. Space is the visited set and the recursion stack, which reaches V on a path-shaped graph.",
+    "var_hints": ["graph", "adj", "g"]
+  },
+  {
+    "id": "dijkstra",
+    "name": "Dijkstra's Shortest Paths",
+    "category": "Graphs",
+    "view": "graph",
+    "time": {"best": "O((V + E) log V)", "average": "O((V + E) log V)", "worst": "O((V + E) log V)"},
+    "space": "O(V + E)",
+    "note": "With a binary heap and lazy deletion, so the heap can hold up to E entries. Requires non-negative edge weights.",
+    "var_hints": ["graph", "adj", "g"]
+  },
+  {
+    "id": "topological_sort",
+    "name": "Topological Sort (Kahn)",
+    "category": "Graphs",
+    "view": "graph",
+    "time": {"best": "O(V + E)", "average": "O(V + E)", "worst": "O(V + E)"},
+    "space": "O(V)",
+    "note": "Requires a directed acyclic graph; if the order comes out shorter than V, the graph has a cycle.",
+    "var_hints": ["graph", "adj", "g"]
+  },
+  {
+    "id": "prim",
+    "name": "Prim's Minimum Spanning Tree",
+    "category": "Graphs",
+    "view": "graph",
+    "time": {"best": "O(E log V)", "average": "O(E log V)", "worst": "O(E log V)"},
+    "space": "O(V + E)",
+    "note": "With a binary heap and lazy deletion, on a connected undirected graph.",
+    "var_hints": ["graph", "adj", "g"]
+  },
+  {
+    "id": "kruskal",
+    "name": "Kruskal's Minimum Spanning Tree",
+    "category": "Graphs",
+    "view": "graph",
+    "time": {"best": "O(E log E)", "average": "O(E log E)", "worst": "O(E log E)"},
+    "space": "O(V + E)",
+    "note": "Sorting the edges dominates. Union-find takes O(V) space; the sorted edge list takes O(E).",
+    "var_hints": ["edges", "graph", "adj"]
+  },
+  {
+    "id": "bellman_ford",
+    "name": "Bellman-Ford Shortest Paths",
+    "category": "Graphs",
+    "view": "graph",
+    "time": {"best": "O(E)", "average": "O(V·E)", "worst": "O(V·E)"},
+    "space": "O(V)",
+    "note": "Handles negative edge weights. Best case needs the early exit when a full pass relaxes nothing.",
+    "var_hints": ["edges", "graph", "adj"]
+  },
+  {
+    "id": "selection_sort",
+    "name": "Selection Sort",
+    "category": "Sorting & searching",
+    "view": "array",
+    "time": {"best": "O(n²)", "average": "O(n²)", "worst": "O(n²)"},
+    "space": "O(1)",
+    "note": "Always scans the whole unsorted part, so an already sorted input is no faster. Makes at most n - 1 swaps.",
+    "var_hints": ["arr", "a", "nums"]
+  },
+  {
+    "id": "heap_sort",
+    "name": "Heap Sort",
+    "category": "Sorting & searching",
+    "view": "array",
+    "time": {"best": "O(n log n)", "average": "O(n log n)", "worst": "O(n log n)"},
+    "space": "O(1)",
+    "note": "Builds a max-heap in O(n), then extracts n times at O(log n) each. In place, not stable.",
+    "var_hints": ["arr", "a", "nums"]
+  },
+  {
+    "id": "counting_sort",
+    "name": "Counting Sort",
+    "category": "Sorting & searching",
+    "view": "array",
+    "time": {"best": "O(n + k)", "average": "O(n + k)", "worst": "O(n + k)"},
+    "space": "O(n + k)",
+    "note": "k is the range of the values. Space is the count array plus the output.",
+    "var_hints": ["arr", "a", "nums"]
+  },
+  {
+    "id": "linear_search",
+    "name": "Linear Search",
+    "category": "Sorting & searching",
+    "view": "array",
+    "time": {"best": "O(1)", "average": "O(n)", "worst": "O(n)"},
+    "space": "O(1)",
+    "note": "Best case is a match at the first element; worst case is a missing target.",
+    "var_hints": ["arr", "a", "nums"]
+  },
+  {
+    "id": "permutations",
+    "name": "Permutations",
+    "category": "DP, recursion, backtracking",
+    "view": "recursion",
+    "time": {"best": "O(n·n!)", "average": "O(n·n!)", "worst": "O(n·n!)"},
+    "space": "O(n)",
+    "note": "n! permutations, each copied in O(n). Space is the recursion depth, not counting the output.",
+    "var_hints": []
+  },
+  {
+    "id": "bst_insert",
+    "name": "BST Insert",
+    "category": "Trees & data structures",
+    "view": "tree",
+    "time": {"best": "O(1)", "average": "O(log n)", "worst": "O(n)"},
+    "space": "O(h)",
+    "note": "The cost is the depth reached: O(log n) on a balanced tree, O(n) on a degenerate one, O(1) when the new key belongs next to the root. Space is the recursion stack, h being the height.",
+    "var_hints": ["root", "tree"]
+  },
+  {
+    "id": "bst_search",
+    "name": "BST Search",
+    "category": "Trees & data structures",
+    "view": "tree",
+    "time": {"best": "O(1)", "average": "O(log n)", "worst": "O(n)"},
+    "space": "O(1)",
+    "note": "Best case is the key at the root; worst case is a degenerate tree. Space is for the iterative form; the recursive form uses O(h) stack.",
+    "var_hints": ["root", "tree"]
+  },
+  {
+    "id": "bst_delete",
+    "name": "BST Delete",
+    "category": "Trees & data structures",
+    "view": "tree",
+    "time": {"best": "O(1)", "average": "O(log n)", "worst": "O(n)"},
+    "space": "O(h)",
+    "note": "Finding the node and, for two children, its in-order successor both follow one path down. Space is the recursion stack, h being the height.",
+    "var_hints": ["root", "tree"]
+  },
+  {
+    "id": "inorder_traversal",
+    "name": "In-order Traversal",
+    "category": "Trees & data structures",
+    "view": "tree",
+    "time": {"best": "O(n)", "average": "O(n)", "worst": "O(n)"},
+    "space": "O(h)",
+    "note": "Visits every node once. Space is the recursion stack: O(log n) balanced, O(n) degenerate. On a BST the keys come out sorted.",
+    "var_hints": ["root", "tree"]
+  },
+  {
+    "id": "preorder_traversal",
+    "name": "Pre-order Traversal",
+    "category": "Trees & data structures",
+    "view": "tree",
+    "time": {"best": "O(n)", "average": "O(n)", "worst": "O(n)"},
+    "space": "O(h)",
+    "note": "Visits every node once, parent before children. Space is the recursion stack, h being the height.",
+    "var_hints": ["root", "tree"]
+  },
+  {
+    "id": "postorder_traversal",
+    "name": "Post-order Traversal",
+    "category": "Trees & data structures",
+    "view": "tree",
+    "time": {"best": "O(n)", "average": "O(n)", "worst": "O(n)"},
+    "space": "O(h)",
+    "note": "Visits every node once, children before parent. Space is the recursion stack, h being the height.",
+    "var_hints": ["root", "tree"]
+  },
+  {
+    "id": "level_order_traversal",
+    "name": "Level-order Traversal",
+    "category": "Trees & data structures",
+    "view": "tree",
+    "time": {"best": "O(n)", "average": "O(n)", "worst": "O(n)"},
+    "space": "O(n)",
+    "note": "Breadth-first with a queue. The queue holds up to one whole level, which is about n/2 nodes on a complete tree.",
+    "var_hints": ["root", "tree"]
+  },
+  {
+    "id": "binary_heap",
+    "name": "Binary Heap (push / pop)",
+    "category": "Trees & data structures",
+    "view": "array",
+    "time": {"best": "O(1)", "average": "O(log n)", "worst": "O(log n)"},
+    "space": "O(1)",
+    "note": "Per operation. Best case is a push that needs no sifting; push averages O(1), pop is O(log n). Building a heap from a list is O(n). Space is extra space per operation.",
+    "var_hints": ["heap", "arr", "a"]
+  },
+  {
+    "id": "stack",
+    "name": "Stack",
+    "category": "Trees & data structures",
+    "view": "array",
+    "time": {"best": "O(1)", "average": "O(1)", "worst": "O(1)"},
+    "space": "O(n)",
+    "note": "Per push or pop; a Python list append is amortized O(1). Space is for n stored elements.",
+    "var_hints": ["stack", "st"]
+  },
+  {
+    "id": "queue",
+    "name": "Queue",
+    "category": "Trees & data structures",
+    "view": "array",
+    "time": {"best": "O(1)", "average": "O(1)", "worst": "O(1)"},
+    "space": "O(n)",
+    "note": "Per enqueue or dequeue with collections.deque. Using list.pop(0) makes each dequeue O(n). Space is for n stored elements.",
+    "var_hints": ["queue", "q", "dq"]
+  },
+  {
+    "id": "linked_list",
+    "name": "Linked List (traverse / search)",
+    "category": "Trees & data structures",
+    "view": "tree",
+    "time": {"best": "O(1)", "average": "O(n)", "worst": "O(n)"},
+    "space": "O(1)",
+    "note": "Searching walks the list: best case is a match at the head. Inserting at the head is O(1). Space is extra space; the list itself takes O(n).",
+    "var_hints": ["head", "node"]
+  },
+  {
+    "id": "hash_map",
+    "name": "Hash Map (chaining)",
+    "category": "Trees & data structures",
+    "view": "table",
+    "time": {"best": "O(1)", "average": "O(1)", "worst": "O(n)"},
+    "space": "O(n)",
+    "note": "Per lookup or insert. Worst case is every key landing in one bucket. Space is for n stored keys.",
+    "var_hints": ["buckets", "table"]
+  },
+  {
+    "id": "segment_tree",
+    "name": "Segment Tree (query / update)",
+    "category": "Trees & data structures",
+    "view": "array",
+    "time": {"best": "O(1)", "average": "O(log n)", "worst": "O(log n)"},
+    "space": "O(n)",
+    "note": "Per range query or point update. Best case is a query that matches a single stored node, such as the whole array. Building the tree is O(n). The array form uses 2n to 4n slots.",
+    "var_hints": ["tree", "seg", "st"]
+  },
+  {
+    "id": "fenwick_tree",
+    "name": "Fenwick Tree (update / prefix sum)",
+    "category": "Trees & data structures",
+    "view": "array",
+    "time": {"best": "O(1)", "average": "O(log n)", "worst": "O(log n)"},
+    "space": "O(n)",
+    "note": "Per point update or prefix query. The loop runs once per relevant bit of the index, so a favourable index, such as a prefix query at a power of two, takes O(1). Building by n updates is O(n log n).",
+    "var_hints": ["bit", "fenwick", "tree"]
+  }
+]

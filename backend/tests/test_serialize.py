@@ -113,6 +113,45 @@ def test_slots_object_renders_attributes():
     assert out["v"]["next"]["v"]["val"] == 2
 
 
+def _chain_length(node):
+    length = 0
+    while isinstance(node, dict) and node.get("t") == "obj":
+        length += 1
+        node = node["v"]["next"]
+    return length, node
+
+
+def test_linked_objects_nest_deeper_than_containers():
+    head = None
+    for val in range(10, 0, -1):
+        head = ListNode(val, head)
+    length, tail = _chain_length(serialize(head))
+    assert length == 10
+    assert tail is None
+
+
+def test_linked_object_chain_is_capped():
+    head = None
+    for val in range(40):
+        head = ListNode(val, head)
+    length, tail = _chain_length(serialize(head))
+    assert length == 16
+    assert tail == {"t": "more", "cls": "ListNode"}
+
+
+def test_objects_per_snapshot_are_capped():
+    def build(depth):
+        return None if depth == 0 else TreeNode(depth, build(depth - 1), build(depth - 1))
+
+    def count(node):
+        if not isinstance(node, dict) or node.get("t") != "obj":
+            return 0
+        return 1 + count(node["v"]["left"]) + count(node["v"]["right"])
+
+    assert count(serialize(build(10))) == 300  # 1023 nodes in the tree
+    assert count(serialize(build(6))) == 63  # the cap is per snapshot, not cumulative
+
+
 def test_cycle_is_marked_not_followed():
     a = ListNode(1)
     a.next = a

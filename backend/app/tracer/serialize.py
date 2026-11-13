@@ -10,7 +10,7 @@ Wire format
     dict                            -> {"t": "dict", "cls": name, "v": [[k, v], ...], "len": n}
     object with attributes          -> {"t": "obj", "cls": name, "v": {attr: value}}
     anything else                   -> {"t": "ref", "cls": name, "repr": "..."}
-    nesting beyond MAX_DEPTH        -> {"t": "more", "cls": name}
+    nesting beyond the caps         -> {"t": "more", "cls": name}
     reference back to an ancestor   -> {"t": "cycle", "cls": name}
 """
 
@@ -20,6 +20,12 @@ from itertools import islice
 from json.encoder import encode_basestring_ascii as _json_str
 
 MAX_DEPTH = 3
+# Linked objects (tree nodes, list nodes) may nest deeper than containers, or a
+# tree would be cut at three levels. Both the chain length and the number of
+# objects in one snapshot are bounded.
+MAX_OBJECT_DEPTH = 16
+MAX_OBJECTS = 300
+_objects_left = [MAX_OBJECTS]
 MAX_ITEMS = 200
 MAX_STR = 200
 MAX_SAFE_INT = 2**53 - 1
@@ -125,11 +131,16 @@ def serialize(value, depth=0, _ancestors=None):
 
     if _ancestors is None:
         _ancestors = set()
+        _objects_left[0] = MAX_OBJECTS
     oid = id(value)
     if oid in _ancestors:
         return {"t": "cycle", "cls": cls}
     if depth >= MAX_DEPTH:
         return {"t": "more", "cls": cls}
+    if attrs is not None:
+        if len(_ancestors) >= MAX_OBJECT_DEPTH or _objects_left[0] <= 0:
+            return {"t": "more", "cls": cls}
+        _objects_left[0] -= 1
 
     _ancestors.add(oid)
     try:
@@ -157,10 +168,12 @@ def serialize(value, depth=0, _ancestors=None):
                 for x in items
             ]
             return {"t": seq_kind, "v": out, "len": len(value)}
+        # An object's attributes stay at the object's own depth, so a chain of
+        # nodes is limited by MAX_OBJECT_DEPTH, not by the container depth.
         return {
             "t": "obj",
             "cls": cls,
-            "v": {name: serialize(v, nxt, _ancestors) for name, v in attrs},
+            "v": {name: serialize(v, depth, _ancestors) for name, v in attrs},
         }
     finally:
         _ancestors.discard(oid)
