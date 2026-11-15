@@ -9,7 +9,7 @@ import pytest
 from app.catalog import CATALOG
 from app.tracer.runner import run_code
 
-EXAMPLES = Path(__file__).with_name("examples")
+EXAMPLES = Path(__file__).parents[1] / "app" / "catalog" / "examples"
 
 # file stem: (catalog id, expected stdout, variable the view binds to or None)
 PROGRAMS = {
@@ -79,6 +79,15 @@ def lookup(event, name):
     if name in event["locals"]:
         return event["locals"][name]
     return (event.get("globals") or {}).get(name)
+
+
+def test_every_catalog_entry_serves_its_own_program():
+    for entry in CATALOG:
+        assert entry.example, entry.id
+    # Distinct programs: selecting a different algorithm must change the code.
+    assert len({entry.example for entry in CATALOG}) == len(CATALOG)
+    fib = next(a for a in CATALOG if a.id == "fibonacci")
+    assert fib.example == (EXAMPLES / "fibonacci_tabulation.py").read_text(encoding="utf-8")
 
 
 def test_every_catalog_entry_has_a_program():

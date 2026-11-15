@@ -13,6 +13,17 @@ from .tracer.runner import run_code
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 
+class RevalidatingStaticFiles(StaticFiles):
+    """Static files that browsers must revalidate on every load. Without this a
+    browser may keep running an old script after the frontend changes. Unchanged
+    files still answer with a cheap 304 through the ETag."""
+
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
 app = FastAPI(title="Code Visualizer")
 app.add_middleware(GZipMiddleware, minimum_size=1024)
 
@@ -30,4 +41,4 @@ def algorithms():
     return CATALOG
 
 
-app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+app.mount("/", RevalidatingStaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

@@ -93,7 +93,9 @@ def test_algorithms_endpoint(client):
         "space": "O(n)",
         "note": merge["note"],
         "var_hints": ["arr", "a", "nums"],
+        "example": merge["example"],
     }
+    assert "def merge_sort" in merge["example"]
 
 
 def test_run_request_takes_only_code(client):

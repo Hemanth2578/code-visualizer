@@ -30,6 +30,9 @@ class Algorithm(BaseModel):
     note: str
     # Variable names the view binds to when they exist in the user's code.
     var_hints: list[str]
+    # A runnable reference program for this algorithm, loaded into the editor
+    # when the algorithm is selected. Filled in by the catalog loader.
+    example: str = ""
 
 
 class RunRequest(BaseModel):
