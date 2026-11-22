@@ -61,6 +61,11 @@
         </button>
       </div>
       <p id="algo-note" class="algo-note" hidden></p>
+      <p id="algo-disclaimer" class="algo-disclaimer" hidden>
+        <strong>Note:</strong> this is one reference implementation run on a small, fixed input. It shows
+        the core idea, not every variant, optimization or edge case. Edit the code or the input to explore
+        further, and check a textbook for the full treatment.
+      </p>
       <div class="editor-host">
         <textarea id="code-input" aria-label="Python code" spellcheck="false"></textarea>
       </div>
@@ -132,6 +137,20 @@
       </div>
     </section>
   </main>
+
+  <dialog id="confirm-dialog" class="modal" aria-labelledby="confirm-title" aria-describedby="confirm-body">
+    <form method="dialog" class="modal-card">
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 20 20"><path d="M10 2l8.5 15h-17zM9 8h2v4.5H9zm0 5.5h2v2H9z"/></svg>
+      </div>
+      <h2 id="confirm-title" class="modal-title">Replace your code?</h2>
+      <p id="confirm-body" class="modal-body"></p>
+      <div class="modal-actions">
+        <button type="submit" value="keep" class="modal-secondary" autofocus>Keep my code</button>
+        <button type="submit" value="replace" class="modal-confirm">Replace with example</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>

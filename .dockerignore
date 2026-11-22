@@ -1,0 +1,8 @@
+.git
+.claude
+**/__pycache__
+**/*.pyc
+backend/tests
+backend/pytest.ini
+.pytest_cache
+README.md

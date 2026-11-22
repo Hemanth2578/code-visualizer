@@ -1,0 +1,18 @@
+# Local run:  docker compose up --build   ->  http://localhost:8000
+services:
+  code-visualizer:
+    build: .
+    ports:
+      - "8000:7860"
+    environment:
+      PORT: "7860"
+      CODEVIZ_TIMEOUT_S: "5"
+      CODEVIZ_MAX_EVENTS: "20000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    restart: unless-stopped

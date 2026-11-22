@@ -358,6 +358,64 @@ button.primary:hover:not(:disabled) {
 button.primary:active:not(:disabled) { transform: translateY(1px); filter: brightness(0.96); }
 button.primary:disabled { opacity: 0.6; }
 
+/* ---------- Confirm dialog ---------- */
+
+dialog.modal {
+  width: min(440px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow), 0 24px 60px -12px rgb(2 6 23 / 0.5);
+}
+dialog.modal[open] { animation: modal-in 180ms ease-out; }
+dialog.modal::backdrop {
+  background: rgb(2 6 23 / 0.55);
+  backdrop-filter: blur(3px);
+}
+dialog.modal[open]::backdrop { animation: modal-fade 180ms ease-out; }
+
+.modal-card { padding: 22px 24px 20px; }
+.modal-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  border: 1px solid var(--warn-border);
+}
+.modal-icon svg { width: 18px; height: 18px; fill: currentColor; }
+.modal-title { margin: 0 0 6px; font-size: 17px; font-weight: 650; }
+.modal-body { margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.modal-actions button {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: background-color var(--ease), border-color var(--ease), transform var(--ease);
+}
+.modal-secondary { border: 1px solid var(--border-strong); background: var(--surface); }
+.modal-secondary:hover { border-color: var(--accent-ink); background: var(--surface-sunken); }
+.modal-confirm { border: 1px solid transparent; background: var(--accent); color: #ffffff; }
+.modal-confirm:hover { background: var(--accent-hover); }
+.modal-actions button:active { transform: translateY(1px); }
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.modal[open], dialog.modal[open]::backdrop { animation: none; }
+}
+
 select {
   height: 32px;
   padding: 0 6px;
@@ -383,6 +441,15 @@ select:disabled:hover { border-color: var(--border-strong); }
   color: var(--accent-soft-ink);
   font-size: 13px;
 }
+
+.algo-disclaimer {
+  margin: 0;
+  padding: 0 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.algo-disclaimer[hidden] { display: none; }
 
 .binding { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 13px; }
 .binding select { flex: 0 1 280px; min-width: 0; }

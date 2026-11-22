@@ -40,6 +40,9 @@ const dom = {
   status: $("run-status"),
   algorithm: $("algorithm"),
   algoNote: $("algo-note"),
+  algoDisclaimer: $("algo-disclaimer"),
+  confirm: $("confirm-dialog"),
+  confirmBody: $("confirm-body"),
   errorBanner: $("error-banner"),
   truncBanner: $("trunc-banner"),
   start: $("btn-start"),
@@ -78,6 +81,7 @@ let stale = false; // the code was edited after the last run
 let runSource = ""; // the code that produced `result`
 let algorithms = []; // catalog from /api/algorithms
 let analysis = null; // what the last run's variables can feed
+let loadedCode = SAMPLE_CODE; // the code the app last put in the editor, to tell user edits apart
 let manual = null; // binding chosen by hand, or null for automatic
 let active = GENERIC; // binding in use, with its aliases and index variables
 
@@ -484,9 +488,54 @@ async function loadAlgorithms() {
   dom.algorithm.append(...groups.values());
 }
 
-function onAlgorithmChange() {
+/**
+ * Ask before replacing the user's code. Resolves true only for "Replace".
+ * Escape, a click on the backdrop and "Keep my code" all resolve false.
+ */
+function confirmReplace(algorithm) {
+  dom.confirmBody.textContent =
+    `You have changed the code in the editor. Loading the ${algorithm.name} example will replace it, and your changes will be lost.`;
+  return new Promise((resolve) => {
+    const dialog = dom.confirm;
+    dialog.returnValue = "";
+    const onBackdrop = (event) => {
+      if (event.target === dialog) dialog.close("keep");
+    };
+    dialog.addEventListener("click", onBackdrop);
+    dialog.addEventListener(
+      "close",
+      () => {
+        dialog.removeEventListener("click", onBackdrop);
+        resolve(dialog.returnValue === "replace");
+      },
+      { once: true },
+    );
+    dialog.showModal();
+  });
+}
+
+/** Put the algorithm's example in the editor and clear the previous run. */
+async function loadExample(algorithm) {
+  const code = algorithm.example;
+  if (!code || code === editor.getCode()) return;
+  // Do not throw away code the user wrote or changed without asking.
+  if (editor.getCode() !== loadedCode && !(await confirmReplace(algorithm))) return;
+  editor.setCode(code);
+  loadedCode = code;
+  result = null;
+  analysis = null;
+  stale = false;
+  runSource = "";
+  dom.status.textContent = "";
+  player.load(0);
+  renderBanners();
+}
+
+async function onAlgorithmChange() {
   const algorithm = selectedAlgorithm();
   showBanner(dom.algoNote, algorithm ? `${algorithm.name}: ${algorithm.note}` : null);
+  dom.algoDisclaimer.hidden = !algorithm;
+  if (algorithm) await loadExample(algorithm);
   manual = null;
   updateBinding();
   render();
