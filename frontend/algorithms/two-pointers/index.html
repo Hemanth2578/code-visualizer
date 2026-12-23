@@ -75,63 +75,81 @@
       <a class="header-cta" href="/">Open the visualizer</a>
     </nav>
   </header>
-  <main class="article">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Two Pointers</span></nav>
-    <h1>Two Pointers in Python, step by step</h1>
-    <p class="lead">Two pointers walks a sorted list from both ends at once. The example looks for two numbers that add up to a target. If the sum is too small it moves the left pointer right, and if it is too large it moves the right pointer left. One pass is enough, so it takes O(n) time and O(1) space.</p>
-    <p><a class="button" href="/?algorithm=two_pointers">Step through Two Pointers in the visualizer</a></p>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Two Pointers</span></nav>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Sorting &amp; searching</p>
+        <h1>Two Pointers in Python, step by step</h1>
+        <p class="lead">Two pointers walks a sorted list from both ends at once. The example looks for two numbers that add up to a target. If the sum is too small it moves the left pointer right, and if it is too large it moves the right pointer left. One pass is enough, so it takes O(n) time and O(1) space.</p>
+        <p><a class="button" href="/?algorithm=two_pointers"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg> Step through Two Pointers in the visualizer</a></p>
+      </div>
+      <figure class="hero-art">
+        <svg viewBox="0 0 396 208" role="img" aria-label="Bar chart. Example input: [1, 2, 4, 7, 11, 15]">
+          <defs>
+            <linearGradient id="bar-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--bar-top)"/><stop offset="1" style="stop-color:var(--bar)"/></linearGradient>
+            <linearGradient id="hot-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--current-flash)"/><stop offset="1" style="stop-color:var(--current-edge)"/></linearGradient>
+          </defs>
+          <rect class="bar" x="0" y="166" width="56" height="10" rx="8"/><text class="val" x="28" y="158" text-anchor="middle">1</text><text class="idx" x="28" y="198" text-anchor="middle">0</text><rect class="bar" x="68" y="156" width="56" height="20" rx="8"/><text class="val" x="96" y="148" text-anchor="middle">2</text><text class="idx" x="96" y="198" text-anchor="middle">1</text><rect class="bar" x="136" y="136" width="56" height="40" rx="8"/><text class="val" x="164" y="128" text-anchor="middle">4</text><text class="idx" x="164" y="198" text-anchor="middle">2</text><rect class="bar" x="204" y="106" width="56" height="70" rx="8"/><text class="val" x="232" y="98" text-anchor="middle">7</text><text class="idx" x="232" y="198" text-anchor="middle">3</text><rect class="bar" x="272" y="66" width="56" height="110" rx="8"/><text class="val" x="300" y="58" text-anchor="middle">11</text><text class="idx" x="300" y="198" text-anchor="middle">4</text><rect class="bar" x="340" y="26" width="56" height="150" rx="8"/><text class="val" x="368" y="18" text-anchor="middle">15</text><text class="idx" x="368" y="198" text-anchor="middle">5</text>
+        </svg>
+        <figcaption>Example input: [1, 2, 4, 7, 11, 15]</figcaption>
+      </figure>
+    </section>
+    <div class="article">
+      <h2>How Two Pointers works</h2>
+      <ol class="steps">
+        <li>Put the left pointer l at the start and the right pointer r at the end.</li>
+        <li>Add arr[l] and arr[r].</li>
+        <li>If the sum equals the target, the pair is found.</li>
+        <li>If the sum is smaller than the target, move l right to get a bigger sum. If it is larger, move r left to get a smaller one.</li>
+        <li>Stop when the pointers meet without finding a pair.</li>
+      </ol>
 
-    <h2>How Two Pointers works</h2>
-    <ol>
-      <li>Put the left pointer l at the start and the right pointer r at the end.</li>
-      <li>Add arr[l] and arr[r].</li>
-      <li>If the sum equals the target, the pair is found.</li>
-      <li>If the sum is smaller than the target, move l right to get a bigger sum. If it is larger, move r left to get a smaller one.</li>
-      <li>Stop when the pointers meet without finding a pair.</li>
-    </ol>
+      <h2>Two Pointers time and space complexity</h2>
+      <dl class="stats">
+        <div><dt>Best case</dt><dd>O(n)</dd></div>
+        <div><dt>Average case</dt><dd>O(n)</dd></div>
+        <div><dt>Worst case</dt><dd>O(n)</dd></div>
+        <div><dt>Space</dt><dd>O(1)</dd></div>
+      </dl>
+      <p>For a single pass with two indices over a sorted array; sorting first costs O(n log n).</p>
 
-    <h2>Two Pointers time and space complexity</h2>
-    <table>
-      <thead><tr><th scope="col">Best case</th><th scope="col">Average case</th><th scope="col">Worst case</th><th scope="col">Space</th></tr></thead>
-      <tbody><tr><td>O(n)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr></tbody>
-    </table>
-    <p>For a single pass with two indices over a sorted array; sorting first costs O(n log n).</p>
-
-    <h2>Two Pointers in Python</h2>
-    <p>This is the program the visualizer loads for Two Pointers. It runs on a small fixed input, so every step stays easy to follow.</p>
-    <pre><code>arr = [1, 2, 4, 7, 11, 15]
-target = 15
-l, r = 0, len(arr) - 1
-pair = None
-while l &lt; r:
+      <h2>Two Pointers in Python</h2>
+      <p>This is the program the visualizer loads for Two Pointers. It runs on a small fixed input, so every step stays easy to follow.</p>
+      <pre><code>arr = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">4</span>, <span class="n">7</span>, <span class="n">11</span>, <span class="n">15</span>]
+target = <span class="n">15</span>
+l, r = <span class="n">0</span>, <span class="b">len</span>(arr) - <span class="n">1</span>
+pair = <span class="k">None</span>
+<span class="k">while</span> l &lt; r:
     total = arr[l] + arr[r]
-    if total == target:
+    <span class="k">if</span> total == target:
         pair = (arr[l], arr[r])
-        break
-    if total &lt; target:
-        l += 1
-    else:
-        r -= 1
-print(pair)</code></pre>
+        <span class="k">break</span>
+    <span class="k">if</span> total &lt; target:
+        l += <span class="n">1</span>
+    <span class="k">else</span>:
+        r -= <span class="n">1</span>
+<span class="b">print</span>(pair)</code></pre>
 
-    <h2>When to use Two Pointers</h2>
-    <p>Sorted arrays and problems about pairs, such as pair sum, or checking a palindrome from both ends. If the input is not sorted, sorting first costs O(n log n).</p>
+      <h2>When to use Two Pointers</h2>
+      <p>Sorted arrays and problems about pairs, such as pair sum, or checking a palindrome from both ends. If the input is not sorted, sorting first costs O(n log n).</p>
 
-    <nav class="related" aria-label="Other algorithms">
-      <h2>More sorting &amp; searching algorithms</h2>
-      <ul>
-        <li><a href="/algorithms/bubble-sort/">Bubble Sort</a></li>
-        <li><a href="/algorithms/insertion-sort/">Insertion Sort</a></li>
-        <li><a href="/algorithms/merge-sort/">Merge Sort</a></li>
-        <li><a href="/algorithms/quick-sort/">Quick Sort</a></li>
-        <li><a href="/algorithms/binary-search/">Binary Search</a></li>
-        <li><a href="/algorithms/sliding-window/">Sliding Window</a></li>
-        <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
-        <li><a href="/algorithms/heap-sort/">Heap Sort</a></li>
-        <li><a href="/algorithms/counting-sort/">Counting Sort</a></li>
-        <li><a href="/algorithms/linear-search/">Linear Search</a></li>
-      </ul>
-    </nav>
+      <nav class="related" aria-label="Other algorithms">
+        <h2>More sorting &amp; searching algorithms</h2>
+        <ul>
+          <li><a href="/algorithms/bubble-sort/">Bubble Sort</a></li>
+          <li><a href="/algorithms/insertion-sort/">Insertion Sort</a></li>
+          <li><a href="/algorithms/merge-sort/">Merge Sort</a></li>
+          <li><a href="/algorithms/quick-sort/">Quick Sort</a></li>
+          <li><a href="/algorithms/binary-search/">Binary Search</a></li>
+          <li><a href="/algorithms/sliding-window/">Sliding Window</a></li>
+          <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
+          <li><a href="/algorithms/heap-sort/">Heap Sort</a></li>
+          <li><a href="/algorithms/counting-sort/">Counting Sort</a></li>
+          <li><a href="/algorithms/linear-search/">Linear Search</a></li>
+        </ul>
+      </nav>
+    </div>
   </main>
   <footer class="site-footer">
     <p>Code Visualizer steps through your own Python code and shows each step as arrays, tables, trees and call stacks. <a href="/">Open the visualizer</a>.</p>

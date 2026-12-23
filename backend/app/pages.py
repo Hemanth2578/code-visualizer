@@ -7,6 +7,7 @@ Docker serve it as ordinary files. Nothing here runs while the server is up.
 
 import html
 import json
+import re
 from pathlib import Path
 from string import Template
 
@@ -51,6 +52,93 @@ def json_ld(data: dict) -> str:
     return f'  <script type="application/ld+json">\n{text}\n  </script>'
 
 
+KEYWORDS = frozenset("def if elif else while for in return break continue and or not None True False".split())
+BUILTINS = frozenset("range len print max min sum sorted abs".split())
+TOKEN = re.compile(r"(#[^\n]*)|('[^'\n]*'|\"[^\"\n]*\")|(\b\d+\b)|([A-Za-z_]\w*)")
+
+
+def highlight(code: str) -> str:
+    """Python source as escaped HTML with <span> classes for comments (c), strings
+    (s), numbers (n), keywords (k), builtins (b) and function names (d). The text
+    content stays identical to the source."""
+    out, last, previous = [], 0, ""
+    for match in TOKEN.finditer(code):
+        out.append(esc(code[last : match.start()]))
+        text = match.group(0)
+        comment, string, number, word = match.groups()
+        if comment:
+            kind = "c"
+        elif string:
+            kind = "s"
+        elif number:
+            kind = "n"
+        elif word in KEYWORDS:
+            kind = "k"
+        elif word in BUILTINS:
+            kind = "b"
+        elif previous == "def":
+            kind = "d"
+        else:
+            kind = ""
+        out.append(f'<span class="{kind}">{esc(text)}</span>' if kind else esc(text))
+        previous = text if word else ""
+        last = match.end()
+    out.append(esc(code[last:]))
+    return "".join(out)
+
+
+ARRAY_LITERAL = re.compile(r"^arr = \[([\d, ]+)\]", re.MULTILINE)
+TARGET_LITERAL = re.compile(r"^target = (\d+)", re.MULTILINE)
+# Only these look for the value named `target`. In two_pointers it is a sum.
+SEARCHES = frozenset({"linear_search", "binary_search"})
+BAR_WIDTH, BAR_GAP, BAR_MAX, BAR_TOP = 56, 12, 150, 26
+
+
+def bars_figure(algorithm: Algorithm) -> str:
+    """A bar chart of the example's starting array, in the app's colors. Empty when
+    the example has no `arr = [...]` line."""
+    match = ARRAY_LITERAL.search(algorithm.example)
+    if not match:
+        return ""
+    values = [int(value) for value in match.group(1).replace(" ", "").split(",") if value]
+    if not values or max(values) == 0:
+        return ""
+    target = TARGET_LITERAL.search(algorithm.example)
+    hot = int(target.group(1)) if target and algorithm.id in SEARCHES else None
+    width = len(values) * (BAR_WIDTH + BAR_GAP) - BAR_GAP
+    peak = max(values)
+    bars = []
+    for index, value in enumerate(values):
+        x = index * (BAR_WIDTH + BAR_GAP)
+        height = max(6, round(value / peak * BAR_MAX))
+        y = BAR_TOP + BAR_MAX - height
+        cls = "bar hot" if value == hot else "bar"
+        bars.append(
+            f'<rect class="{cls}" x="{x}" y="{y}" width="{BAR_WIDTH}" height="{height}" rx="8"/>'
+            f'<text class="val" x="{x + BAR_WIDTH // 2}" y="{y - 8}" text-anchor="middle">{value}</text>'
+            f'<text class="idx" x="{x + BAR_WIDTH // 2}" y="{BAR_TOP + BAR_MAX + 22}" text-anchor="middle">{index}</text>'
+        )
+    listing = ", ".join(str(value) for value in values)
+    caption = f"Example input: [{listing}]"
+    if hot is not None:
+        caption += f", looking for {hot}"
+    return (
+        '      <figure class="hero-art">\n'
+        f'        <svg viewBox="0 0 {width} {BAR_TOP + BAR_MAX + 32}" role="img" aria-label="Bar chart. {esc(caption)}">\n'
+        '          <defs>\n'
+        '            <linearGradient id="bar-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--bar-top)"/><stop offset="1" style="stop-color:var(--bar)"/></linearGradient>\n'
+        '            <linearGradient id="hot-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--current-flash)"/><stop offset="1" style="stop-color:var(--current-edge)"/></linearGradient>\n'
+        '          </defs>\n'
+        f'          {"".join(bars)}\n'
+        '        </svg>\n'
+        f'        <figcaption>{esc(caption)}</figcaption>\n'
+        '      </figure>'
+    )
+
+
+PLAY_ICON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>'
+
+
 SHELL = Template(
     """<!doctype html>
 <html lang="en">
@@ -89,7 +177,7 @@ $json_ld
       <a class="header-cta" href="/">Open the visualizer</a>
     </nav>
   </header>
-  <main class="article">
+  <main>
 $body
   </main>
   <footer class="site-footer">
@@ -101,37 +189,53 @@ $body
 )
 
 ALGORITHM_BODY = Template(
-    """    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">$site_name</a> / <a href="/algorithms/">Algorithms</a> / <span>$name</span></nav>
-    <h1>$h1</h1>
-    <p class="lead">$summary</p>
-    <p><a class="button" href="/?algorithm=$id">Step through $name in the visualizer</a></p>
-
-    <h2>How $name works</h2>
-    <ol>
+    """    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">$site_name</a> / <a href="/algorithms/">Algorithms</a> / <span>$name</span></nav>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">$category</p>
+        <h1>$h1</h1>
+        <p class="lead">$summary</p>
+        <p><a class="button" href="/?algorithm=$id">$play_icon Step through $name in the visualizer</a></p>
+      </div>
+$art
+    </section>
+    <div class="article">
+      <h2>How $name works</h2>
+      <ol class="steps">
 $steps
-    </ol>
+      </ol>
 
-    <h2>$name time and space complexity</h2>
-    <table>
-      <thead><tr><th scope="col">Best case</th><th scope="col">Average case</th><th scope="col">Worst case</th><th scope="col">Space</th></tr></thead>
-      <tbody><tr><td>$best</td><td>$average</td><td>$worst</td><td>$space</td></tr></tbody>
-    </table>
-    <p>$note</p>
+      <h2>$name time and space complexity</h2>
+      <dl class="stats">
+        <div><dt>Best case</dt><dd>$best</dd></div>
+        <div><dt>Average case</dt><dd>$average</dd></div>
+        <div><dt>Worst case</dt><dd>$worst</dd></div>
+        <div><dt>Space</dt><dd>$space</dd></div>
+      </dl>
+      <p>$note</p>
 
-    <h2>$name in Python</h2>
-    <p>This is the program the visualizer loads for $name. It runs on a small fixed input, so every step stays easy to follow.</p>
-    <pre><code>$example</code></pre>
+      <h2>$name in Python</h2>
+      <p>This is the program the visualizer loads for $name. It runs on a small fixed input, so every step stays easy to follow.</p>
+      <pre><code>$example</code></pre>
 
-    <h2>When to use $name</h2>
-    <p>$use_when</p>
-$related"""
+      <h2>When to use $name</h2>
+      <p>$use_when</p>
+$related
+    </div>"""
 )
 
 HUB_BODY = Template(
-    """    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">$site_name</a> / <span>Algorithms</span></nav>
-    <h1>Algorithm visualizers for Python code</h1>
-    <p class="lead">Pick an algorithm to read how it works, see its time and space complexity, and open a Python example you can step through line by line.</p>
-$sections"""
+    """    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">$site_name</a> / <span>Algorithms</span></nav>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Python, step by step</p>
+        <h1>Algorithm visualizers for Python code</h1>
+        <p class="lead">Pick an algorithm to read how it works, see its time and space complexity, and open a Python example you can step through line by line.</p>
+      </div>
+    </section>
+    <div class="article">
+$sections
+    </div>"""
 )
 
 
@@ -167,21 +271,24 @@ def render_page(algorithm: Algorithm, content: PageContent, site: str, siblings:
     url = page_url(site, algorithm.id)
     title = f"{algorithm.name} Visualizer: Step Through Python Code"
     h1 = f"{algorithm.name} in Python, step by step"
-    steps = "\n".join(f"      <li>{esc(step)}</li>" for step in content.how_it_works)
+    steps = "\n".join(f"        <li>{esc(step)}</li>" for step in content.how_it_works)
     related = ""
     if siblings:
         links = "\n".join(
-            f'        <li><a href="/algorithms/{slug(other.id)}/">{esc(other.name)}</a></li>' for other in siblings
+            f'          <li><a href="/algorithms/{slug(other.id)}/">{esc(other.name)}</a></li>' for other in siblings
         )
         related = (
-            '\n    <nav class="related" aria-label="Other algorithms">\n'
-            f"      <h2>More {esc(algorithm.category.lower())} algorithms</h2>\n"
-            f"      <ul>\n{links}\n      </ul>\n    </nav>"
+            '\n      <nav class="related" aria-label="Other algorithms">\n'
+            f"        <h2>More {esc(algorithm.category.lower())} algorithms</h2>\n"
+            f"        <ul>\n{links}\n        </ul>\n      </nav>"
         )
     body = ALGORITHM_BODY.substitute(
         site_name=SITE_NAME,
         name=esc(algorithm.name),
         id=esc(algorithm.id),
+        category=esc(algorithm.category),
+        play_icon=PLAY_ICON,
+        art=bars_figure(algorithm),
         h1=esc(h1),
         summary=esc(content.summary),
         steps=steps,
@@ -190,7 +297,7 @@ def render_page(algorithm: Algorithm, content: PageContent, site: str, siblings:
         worst=esc(algorithm.time.worst),
         space=esc(algorithm.space),
         note=esc(algorithm.note),
-        example=esc(algorithm.example.strip()),
+        example=highlight(algorithm.example.strip()),
         use_when=esc(content.use_when),
         related=related,
     )
@@ -221,12 +328,14 @@ def render_hub(site: str, entries: list[Algorithm]) -> str:
     sections = []
     for category in dict.fromkeys(entry.category for entry in entries):
         items = "\n".join(
-            f'      <li><a href="/algorithms/{slug(entry.id)}/">{esc(entry.name)}</a>'
-            f" <span>Best {esc(entry.time.best)}, average {esc(entry.time.average)}, worst {esc(entry.time.worst)}</span></li>"
+            f'        <li><a class="card" href="/algorithms/{slug(entry.id)}/">'
+            f"<strong>{esc(entry.name)}</strong>"
+            f'<span class="meta">Average {esc(entry.time.average)}</span>'
+            f'<span class="meta">Space {esc(entry.space)}</span></a></li>'
             for entry in entries
             if entry.category == category
         )
-        sections.append(f"    <h2>{esc(category)}</h2>\n    <ul class=\"index\">\n{items}\n    </ul>")
+        sections.append(f'      <h2>{esc(category)}</h2>\n      <ul class="cards">\n{items}\n      </ul>')
     url = f"{site}/algorithms/"
     crumbs = breadcrumb(site, [(SITE_NAME, f"{site}/"), ("Algorithms", url)])
     return render_shell(

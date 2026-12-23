@@ -75,58 +75,76 @@
       <a class="header-cta" href="/">Open the visualizer</a>
     </nav>
   </header>
-  <main class="article">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Insertion Sort</span></nav>
-    <h1>Insertion Sort in Python, step by step</h1>
-    <p class="lead">Insertion sort builds a sorted prefix one element at a time. It takes the next value, shifts every larger value in the prefix one place to the right, and drops the value into the gap. It sorts in place and keeps equal values in their original order.</p>
-    <p><a class="button" href="/?algorithm=insertion_sort">Step through Insertion Sort in the visualizer</a></p>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Insertion Sort</span></nav>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Sorting &amp; searching</p>
+        <h1>Insertion Sort in Python, step by step</h1>
+        <p class="lead">Insertion sort builds a sorted prefix one element at a time. It takes the next value, shifts every larger value in the prefix one place to the right, and drops the value into the gap. It sorts in place and keeps equal values in their original order.</p>
+        <p><a class="button" href="/?algorithm=insertion_sort"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg> Step through Insertion Sort in the visualizer</a></p>
+      </div>
+      <figure class="hero-art">
+        <svg viewBox="0 0 396 208" role="img" aria-label="Bar chart. Example input: [5, 2, 9, 1, 7, 3]">
+          <defs>
+            <linearGradient id="bar-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--bar-top)"/><stop offset="1" style="stop-color:var(--bar)"/></linearGradient>
+            <linearGradient id="hot-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--current-flash)"/><stop offset="1" style="stop-color:var(--current-edge)"/></linearGradient>
+          </defs>
+          <rect class="bar" x="0" y="93" width="56" height="83" rx="8"/><text class="val" x="28" y="85" text-anchor="middle">5</text><text class="idx" x="28" y="198" text-anchor="middle">0</text><rect class="bar" x="68" y="143" width="56" height="33" rx="8"/><text class="val" x="96" y="135" text-anchor="middle">2</text><text class="idx" x="96" y="198" text-anchor="middle">1</text><rect class="bar" x="136" y="26" width="56" height="150" rx="8"/><text class="val" x="164" y="18" text-anchor="middle">9</text><text class="idx" x="164" y="198" text-anchor="middle">2</text><rect class="bar" x="204" y="159" width="56" height="17" rx="8"/><text class="val" x="232" y="151" text-anchor="middle">1</text><text class="idx" x="232" y="198" text-anchor="middle">3</text><rect class="bar" x="272" y="59" width="56" height="117" rx="8"/><text class="val" x="300" y="51" text-anchor="middle">7</text><text class="idx" x="300" y="198" text-anchor="middle">4</text><rect class="bar" x="340" y="126" width="56" height="50" rx="8"/><text class="val" x="368" y="118" text-anchor="middle">3</text><text class="idx" x="368" y="198" text-anchor="middle">5</text>
+        </svg>
+        <figcaption>Example input: [5, 2, 9, 1, 7, 3]</figcaption>
+      </figure>
+    </section>
+    <div class="article">
+      <h2>How Insertion Sort works</h2>
+      <ol class="steps">
+        <li>Treat the first element as a sorted prefix of length one.</li>
+        <li>Take the next element as the key.</li>
+        <li>Shift every larger element in the prefix one position to the right.</li>
+        <li>Place the key in the gap, which extends the sorted prefix by one.</li>
+        <li>Repeat until the prefix covers the whole list.</li>
+      </ol>
 
-    <h2>How Insertion Sort works</h2>
-    <ol>
-      <li>Treat the first element as a sorted prefix of length one.</li>
-      <li>Take the next element as the key.</li>
-      <li>Shift every larger element in the prefix one position to the right.</li>
-      <li>Place the key in the gap, which extends the sorted prefix by one.</li>
-      <li>Repeat until the prefix covers the whole list.</li>
-    </ol>
+      <h2>Insertion Sort time and space complexity</h2>
+      <dl class="stats">
+        <div><dt>Best case</dt><dd>O(n)</dd></div>
+        <div><dt>Average case</dt><dd>O(n²)</dd></div>
+        <div><dt>Worst case</dt><dd>O(n²)</dd></div>
+        <div><dt>Space</dt><dd>O(1)</dd></div>
+      </dl>
+      <p>Best case is an already sorted input; worst case is a reversed one.</p>
 
-    <h2>Insertion Sort time and space complexity</h2>
-    <table>
-      <thead><tr><th scope="col">Best case</th><th scope="col">Average case</th><th scope="col">Worst case</th><th scope="col">Space</th></tr></thead>
-      <tbody><tr><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr></tbody>
-    </table>
-    <p>Best case is an already sorted input; worst case is a reversed one.</p>
-
-    <h2>Insertion Sort in Python</h2>
-    <p>This is the program the visualizer loads for Insertion Sort. It runs on a small fixed input, so every step stays easy to follow.</p>
-    <pre><code>arr = [5, 2, 9, 1, 7, 3]
-for i in range(1, len(arr)):
+      <h2>Insertion Sort in Python</h2>
+      <p>This is the program the visualizer loads for Insertion Sort. It runs on a small fixed input, so every step stays easy to follow.</p>
+      <pre><code>arr = [<span class="n">5</span>, <span class="n">2</span>, <span class="n">9</span>, <span class="n">1</span>, <span class="n">7</span>, <span class="n">3</span>]
+<span class="k">for</span> i <span class="k">in</span> <span class="b">range</span>(<span class="n">1</span>, <span class="b">len</span>(arr)):
     key = arr[i]
-    j = i - 1
-    while j &gt;= 0 and arr[j] &gt; key:
-        arr[j + 1] = arr[j]
-        j -= 1
-    arr[j + 1] = key
-print(arr)</code></pre>
+    j = i - <span class="n">1</span>
+    <span class="k">while</span> j &gt;= <span class="n">0</span> <span class="k">and</span> arr[j] &gt; key:
+        arr[j + <span class="n">1</span>] = arr[j]
+        j -= <span class="n">1</span>
+    arr[j + <span class="n">1</span>] = key
+<span class="b">print</span>(arr)</code></pre>
 
-    <h2>When to use Insertion Sort</h2>
-    <p>Good for short lists and for input that is already nearly sorted, where it does very little work. Hybrid sorts often switch to it for short sub-lists.</p>
+      <h2>When to use Insertion Sort</h2>
+      <p>Good for short lists and for input that is already nearly sorted, where it does very little work. Hybrid sorts often switch to it for short sub-lists.</p>
 
-    <nav class="related" aria-label="Other algorithms">
-      <h2>More sorting &amp; searching algorithms</h2>
-      <ul>
-        <li><a href="/algorithms/bubble-sort/">Bubble Sort</a></li>
-        <li><a href="/algorithms/merge-sort/">Merge Sort</a></li>
-        <li><a href="/algorithms/quick-sort/">Quick Sort</a></li>
-        <li><a href="/algorithms/binary-search/">Binary Search</a></li>
-        <li><a href="/algorithms/two-pointers/">Two Pointers</a></li>
-        <li><a href="/algorithms/sliding-window/">Sliding Window</a></li>
-        <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
-        <li><a href="/algorithms/heap-sort/">Heap Sort</a></li>
-        <li><a href="/algorithms/counting-sort/">Counting Sort</a></li>
-        <li><a href="/algorithms/linear-search/">Linear Search</a></li>
-      </ul>
-    </nav>
+      <nav class="related" aria-label="Other algorithms">
+        <h2>More sorting &amp; searching algorithms</h2>
+        <ul>
+          <li><a href="/algorithms/bubble-sort/">Bubble Sort</a></li>
+          <li><a href="/algorithms/merge-sort/">Merge Sort</a></li>
+          <li><a href="/algorithms/quick-sort/">Quick Sort</a></li>
+          <li><a href="/algorithms/binary-search/">Binary Search</a></li>
+          <li><a href="/algorithms/two-pointers/">Two Pointers</a></li>
+          <li><a href="/algorithms/sliding-window/">Sliding Window</a></li>
+          <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
+          <li><a href="/algorithms/heap-sort/">Heap Sort</a></li>
+          <li><a href="/algorithms/counting-sort/">Counting Sort</a></li>
+          <li><a href="/algorithms/linear-search/">Linear Search</a></li>
+        </ul>
+      </nav>
+    </div>
   </main>
   <footer class="site-footer">
     <p>Code Visualizer steps through your own Python code and shows each step as arrays, tables, trees and call stacks. <a href="/">Open the visualizer</a>.</p>

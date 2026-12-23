@@ -32,6 +32,7 @@ FIRST_BATCH = {
 BY_ID = {entry.id: entry for entry in CATALOG}
 JSON_LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.DOTALL)
 RELATED = re.compile(r'<nav class="related"[^>]*>(.*?)</nav>', re.DOTALL)
+TAG = re.compile(r"<[^>]+>")
 
 
 @pytest.fixture(scope="module")
@@ -114,7 +115,8 @@ def test_page_text_is_in_the_html(files, algorithm_id):
     content = pages.PAGES[algorithm_id]
     for value in (entry.time.best, entry.time.average, entry.time.worst, entry.space):
         assert html.escape(value) in text
-    assert html.escape(entry.example.strip()) in text
+    code = re.search(r"<pre><code>(.*?)</code></pre>", text, re.DOTALL).group(1)
+    assert TAG.sub("", code) == html.escape(entry.example.strip())
     assert html.escape(content.summary) in text
     for step in content.how_it_works:
         assert html.escape(step) in text
@@ -135,6 +137,33 @@ def test_values_are_escaped():
     text = pages.render_page(entry, pages.PAGES["bubble_sort"], SITE, [])
     assert "<b>&</b>" not in text
     assert "&lt;b&gt;&amp;&lt;/b&gt;" in text
+
+
+def test_highlight_keeps_the_text_and_marks_tokens():
+    code = "def f(arr):  # note\n    return max(arr) + 10, 'a<b'\n"
+    marked = pages.highlight(code)
+    assert TAG.sub("", marked) == html.escape(code)
+    assert '<span class="k">def</span> <span class="d">f</span>' in marked
+    assert '<span class="b">max</span>' in marked
+    assert '<span class="n">10</span>' in marked
+    assert '<span class="c"># note</span>' in marked
+    assert "&#x27;a&lt;b&#x27;" in marked
+
+
+def test_every_page_has_a_bar_chart_of_its_example(files):
+    for algorithm_id in FIRST_BATCH:
+        text = files[page_path(algorithm_id)]
+        assert text.count('<rect class="bar') == len(
+            re.search(r"^arr = \[([\d, ]+)\]", BY_ID[algorithm_id].example, re.MULTILINE).group(1).split(",")
+        )
+
+
+def test_only_searches_highlight_their_target(files):
+    # In binary_search the target 12 sits in the array. In two_pointers 15 is a sum.
+    assert files[page_path("binary_search")].count('class="bar hot"') == 1
+    assert files[page_path("linear_search")].count('class="bar hot"') == 1
+    assert 'class="bar hot"' not in files[page_path("two_pointers")]
+    assert 'class="bar hot"' not in files[page_path("bubble_sort")]
 
 
 def test_hub_links_every_page(files):

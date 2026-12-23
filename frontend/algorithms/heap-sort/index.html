@@ -75,72 +75,90 @@
       <a class="header-cta" href="/">Open the visualizer</a>
     </nav>
   </header>
-  <main class="article">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Heap Sort</span></nav>
-    <h1>Heap Sort in Python, step by step</h1>
-    <p class="lead">Heap sort first rearranges the list into a max-heap, where every parent is at least as large as its children. It then repeatedly swaps the largest value, at the front, to the end and restores the heap on the remaining items. It takes O(n log n) time with O(1) extra space, but it is not stable.</p>
-    <p><a class="button" href="/?algorithm=heap_sort">Step through Heap Sort in the visualizer</a></p>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Heap Sort</span></nav>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Sorting &amp; searching</p>
+        <h1>Heap Sort in Python, step by step</h1>
+        <p class="lead">Heap sort first rearranges the list into a max-heap, where every parent is at least as large as its children. It then repeatedly swaps the largest value, at the front, to the end and restores the heap on the remaining items. It takes O(n log n) time with O(1) extra space, but it is not stable.</p>
+        <p><a class="button" href="/?algorithm=heap_sort"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg> Step through Heap Sort in the visualizer</a></p>
+      </div>
+      <figure class="hero-art">
+        <svg viewBox="0 0 396 208" role="img" aria-label="Bar chart. Example input: [5, 2, 9, 1, 7, 3]">
+          <defs>
+            <linearGradient id="bar-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--bar-top)"/><stop offset="1" style="stop-color:var(--bar)"/></linearGradient>
+            <linearGradient id="hot-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--current-flash)"/><stop offset="1" style="stop-color:var(--current-edge)"/></linearGradient>
+          </defs>
+          <rect class="bar" x="0" y="93" width="56" height="83" rx="8"/><text class="val" x="28" y="85" text-anchor="middle">5</text><text class="idx" x="28" y="198" text-anchor="middle">0</text><rect class="bar" x="68" y="143" width="56" height="33" rx="8"/><text class="val" x="96" y="135" text-anchor="middle">2</text><text class="idx" x="96" y="198" text-anchor="middle">1</text><rect class="bar" x="136" y="26" width="56" height="150" rx="8"/><text class="val" x="164" y="18" text-anchor="middle">9</text><text class="idx" x="164" y="198" text-anchor="middle">2</text><rect class="bar" x="204" y="159" width="56" height="17" rx="8"/><text class="val" x="232" y="151" text-anchor="middle">1</text><text class="idx" x="232" y="198" text-anchor="middle">3</text><rect class="bar" x="272" y="59" width="56" height="117" rx="8"/><text class="val" x="300" y="51" text-anchor="middle">7</text><text class="idx" x="300" y="198" text-anchor="middle">4</text><rect class="bar" x="340" y="126" width="56" height="50" rx="8"/><text class="val" x="368" y="118" text-anchor="middle">3</text><text class="idx" x="368" y="198" text-anchor="middle">5</text>
+        </svg>
+        <figcaption>Example input: [5, 2, 9, 1, 7, 3]</figcaption>
+      </figure>
+    </section>
+    <div class="article">
+      <h2>How Heap Sort works</h2>
+      <ol class="steps">
+        <li>Build a max-heap by sifting down each parent, from the last parent back to the root.</li>
+        <li>Swap the root, the largest value, with the last element of the heap.</li>
+        <li>Shrink the heap by one, which leaves the largest value in its final position.</li>
+        <li>Sift the new root down until the heap property holds again.</li>
+        <li>Repeat until the heap is empty.</li>
+      </ol>
 
-    <h2>How Heap Sort works</h2>
-    <ol>
-      <li>Build a max-heap by sifting down each parent, from the last parent back to the root.</li>
-      <li>Swap the root, the largest value, with the last element of the heap.</li>
-      <li>Shrink the heap by one, which leaves the largest value in its final position.</li>
-      <li>Sift the new root down until the heap property holds again.</li>
-      <li>Repeat until the heap is empty.</li>
-    </ol>
+      <h2>Heap Sort time and space complexity</h2>
+      <dl class="stats">
+        <div><dt>Best case</dt><dd>O(n log n)</dd></div>
+        <div><dt>Average case</dt><dd>O(n log n)</dd></div>
+        <div><dt>Worst case</dt><dd>O(n log n)</dd></div>
+        <div><dt>Space</dt><dd>O(1)</dd></div>
+      </dl>
+      <p>Builds a max-heap in O(n), then extracts n times at O(log n) each. In place, not stable.</p>
 
-    <h2>Heap Sort time and space complexity</h2>
-    <table>
-      <thead><tr><th scope="col">Best case</th><th scope="col">Average case</th><th scope="col">Worst case</th><th scope="col">Space</th></tr></thead>
-      <tbody><tr><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td></tr></tbody>
-    </table>
-    <p>Builds a max-heap in O(n), then extracts n times at O(log n) each. In place, not stable.</p>
-
-    <h2>Heap Sort in Python</h2>
-    <p>This is the program the visualizer loads for Heap Sort. It runs on a small fixed input, so every step stays easy to follow.</p>
-    <pre><code>def sift_down(arr, i, n):
-    while True:
+      <h2>Heap Sort in Python</h2>
+      <p>This is the program the visualizer loads for Heap Sort. It runs on a small fixed input, so every step stays easy to follow.</p>
+      <pre><code><span class="k">def</span> <span class="d">sift_down</span>(arr, i, n):
+    <span class="k">while</span> <span class="k">True</span>:
         largest = i
-        l = 2 * i + 1
-        r = 2 * i + 2
-        if l &lt; n and arr[l] &gt; arr[largest]:
+        l = <span class="n">2</span> * i + <span class="n">1</span>
+        r = <span class="n">2</span> * i + <span class="n">2</span>
+        <span class="k">if</span> l &lt; n <span class="k">and</span> arr[l] &gt; arr[largest]:
             largest = l
-        if r &lt; n and arr[r] &gt; arr[largest]:
+        <span class="k">if</span> r &lt; n <span class="k">and</span> arr[r] &gt; arr[largest]:
             largest = r
-        if largest == i:
-            return
+        <span class="k">if</span> largest == i:
+            <span class="k">return</span>
         arr[i], arr[largest] = arr[largest], arr[i]
         i = largest
 
 
-arr = [5, 2, 9, 1, 7, 3]
-n = len(arr)
-for i in range(n // 2 - 1, -1, -1):
+arr = [<span class="n">5</span>, <span class="n">2</span>, <span class="n">9</span>, <span class="n">1</span>, <span class="n">7</span>, <span class="n">3</span>]
+n = <span class="b">len</span>(arr)
+<span class="k">for</span> i <span class="k">in</span> <span class="b">range</span>(n // <span class="n">2</span> - <span class="n">1</span>, -<span class="n">1</span>, -<span class="n">1</span>):
     sift_down(arr, i, n)
-for end in range(n - 1, 0, -1):
-    arr[0], arr[end] = arr[end], arr[0]
-    sift_down(arr, 0, end)
-print(arr)</code></pre>
+<span class="k">for</span> end <span class="k">in</span> <span class="b">range</span>(n - <span class="n">1</span>, <span class="n">0</span>, -<span class="n">1</span>):
+    arr[<span class="n">0</span>], arr[end] = arr[end], arr[<span class="n">0</span>]
+    sift_down(arr, <span class="n">0</span>, end)
+<span class="b">print</span>(arr)</code></pre>
 
-    <h2>When to use Heap Sort</h2>
-    <p>When you need a guaranteed O(n log n) bound without extra memory. Quick sort is often faster in practice, because heap sort jumps around memory.</p>
+      <h2>When to use Heap Sort</h2>
+      <p>When you need a guaranteed O(n log n) bound without extra memory. Quick sort is often faster in practice, because heap sort jumps around memory.</p>
 
-    <nav class="related" aria-label="Other algorithms">
-      <h2>More sorting &amp; searching algorithms</h2>
-      <ul>
-        <li><a href="/algorithms/bubble-sort/">Bubble Sort</a></li>
-        <li><a href="/algorithms/insertion-sort/">Insertion Sort</a></li>
-        <li><a href="/algorithms/merge-sort/">Merge Sort</a></li>
-        <li><a href="/algorithms/quick-sort/">Quick Sort</a></li>
-        <li><a href="/algorithms/binary-search/">Binary Search</a></li>
-        <li><a href="/algorithms/two-pointers/">Two Pointers</a></li>
-        <li><a href="/algorithms/sliding-window/">Sliding Window</a></li>
-        <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
-        <li><a href="/algorithms/counting-sort/">Counting Sort</a></li>
-        <li><a href="/algorithms/linear-search/">Linear Search</a></li>
-      </ul>
-    </nav>
+      <nav class="related" aria-label="Other algorithms">
+        <h2>More sorting &amp; searching algorithms</h2>
+        <ul>
+          <li><a href="/algorithms/bubble-sort/">Bubble Sort</a></li>
+          <li><a href="/algorithms/insertion-sort/">Insertion Sort</a></li>
+          <li><a href="/algorithms/merge-sort/">Merge Sort</a></li>
+          <li><a href="/algorithms/quick-sort/">Quick Sort</a></li>
+          <li><a href="/algorithms/binary-search/">Binary Search</a></li>
+          <li><a href="/algorithms/two-pointers/">Two Pointers</a></li>
+          <li><a href="/algorithms/sliding-window/">Sliding Window</a></li>
+          <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
+          <li><a href="/algorithms/counting-sort/">Counting Sort</a></li>
+          <li><a href="/algorithms/linear-search/">Linear Search</a></li>
+        </ul>
+      </nav>
+    </div>
   </main>
   <footer class="site-footer">
     <p>Code Visualizer steps through your own Python code and shows each step as arrays, tables, trees and call stacks. <a href="/">Open the visualizer</a>.</p>

@@ -75,80 +75,98 @@
       <a class="header-cta" href="/">Open the visualizer</a>
     </nav>
   </header>
-  <main class="article">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Merge Sort</span></nav>
-    <h1>Merge Sort in Python, step by step</h1>
-    <p class="lead">Merge sort splits the list in half, sorts each half recursively, then merges the two sorted halves into one sorted list. Because it always splits evenly, it takes O(n log n) time on every input. The price is O(n) extra space for the merge buffer.</p>
-    <p><a class="button" href="/?algorithm=merge_sort">Step through Merge Sort in the visualizer</a></p>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Merge Sort</span></nav>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Sorting &amp; searching</p>
+        <h1>Merge Sort in Python, step by step</h1>
+        <p class="lead">Merge sort splits the list in half, sorts each half recursively, then merges the two sorted halves into one sorted list. Because it always splits evenly, it takes O(n log n) time on every input. The price is O(n) extra space for the merge buffer.</p>
+        <p><a class="button" href="/?algorithm=merge_sort"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg> Step through Merge Sort in the visualizer</a></p>
+      </div>
+      <figure class="hero-art">
+        <svg viewBox="0 0 396 208" role="img" aria-label="Bar chart. Example input: [5, 2, 9, 1, 7, 3]">
+          <defs>
+            <linearGradient id="bar-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--bar-top)"/><stop offset="1" style="stop-color:var(--bar)"/></linearGradient>
+            <linearGradient id="hot-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--current-flash)"/><stop offset="1" style="stop-color:var(--current-edge)"/></linearGradient>
+          </defs>
+          <rect class="bar" x="0" y="93" width="56" height="83" rx="8"/><text class="val" x="28" y="85" text-anchor="middle">5</text><text class="idx" x="28" y="198" text-anchor="middle">0</text><rect class="bar" x="68" y="143" width="56" height="33" rx="8"/><text class="val" x="96" y="135" text-anchor="middle">2</text><text class="idx" x="96" y="198" text-anchor="middle">1</text><rect class="bar" x="136" y="26" width="56" height="150" rx="8"/><text class="val" x="164" y="18" text-anchor="middle">9</text><text class="idx" x="164" y="198" text-anchor="middle">2</text><rect class="bar" x="204" y="159" width="56" height="17" rx="8"/><text class="val" x="232" y="151" text-anchor="middle">1</text><text class="idx" x="232" y="198" text-anchor="middle">3</text><rect class="bar" x="272" y="59" width="56" height="117" rx="8"/><text class="val" x="300" y="51" text-anchor="middle">7</text><text class="idx" x="300" y="198" text-anchor="middle">4</text><rect class="bar" x="340" y="126" width="56" height="50" rx="8"/><text class="val" x="368" y="118" text-anchor="middle">3</text><text class="idx" x="368" y="198" text-anchor="middle">5</text>
+        </svg>
+        <figcaption>Example input: [5, 2, 9, 1, 7, 3]</figcaption>
+      </figure>
+    </section>
+    <div class="article">
+      <h2>How Merge Sort works</h2>
+      <ol class="steps">
+        <li>If the range holds one element or none, it is already sorted.</li>
+        <li>Find the middle, then sort the left half and the right half recursively.</li>
+        <li>Copy both sorted halves into the temporary lists left and right.</li>
+        <li>Repeatedly take the smaller front value and write it back. On a tie the left value goes first, which keeps equal values in their original order.</li>
+        <li>When one half runs out, copy the rest of the other half.</li>
+      </ol>
 
-    <h2>How Merge Sort works</h2>
-    <ol>
-      <li>If the range holds one element or none, it is already sorted.</li>
-      <li>Find the middle, then sort the left half and the right half recursively.</li>
-      <li>Copy both sorted halves into the temporary lists left and right.</li>
-      <li>Repeatedly take the smaller front value and write it back. On a tie the left value goes first, which keeps equal values in their original order.</li>
-      <li>When one half runs out, copy the rest of the other half.</li>
-    </ol>
+      <h2>Merge Sort time and space complexity</h2>
+      <dl class="stats">
+        <div><dt>Best case</dt><dd>O(n log n)</dd></div>
+        <div><dt>Average case</dt><dd>O(n log n)</dd></div>
+        <div><dt>Worst case</dt><dd>O(n log n)</dd></div>
+        <div><dt>Space</dt><dd>O(n)</dd></div>
+      </dl>
+      <p>Same running time on every input; the extra space is the merge buffer.</p>
 
-    <h2>Merge Sort time and space complexity</h2>
-    <table>
-      <thead><tr><th scope="col">Best case</th><th scope="col">Average case</th><th scope="col">Worst case</th><th scope="col">Space</th></tr></thead>
-      <tbody><tr><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td></tr></tbody>
-    </table>
-    <p>Same running time on every input; the extra space is the merge buffer.</p>
-
-    <h2>Merge Sort in Python</h2>
-    <p>This is the program the visualizer loads for Merge Sort. It runs on a small fixed input, so every step stays easy to follow.</p>
-    <pre><code>def merge_sort(arr, lo, hi):
-    if hi - lo &lt;= 1:
-        return
-    mid = (lo + hi) // 2
+      <h2>Merge Sort in Python</h2>
+      <p>This is the program the visualizer loads for Merge Sort. It runs on a small fixed input, so every step stays easy to follow.</p>
+      <pre><code><span class="k">def</span> <span class="d">merge_sort</span>(arr, lo, hi):
+    <span class="k">if</span> hi - lo &lt;= <span class="n">1</span>:
+        <span class="k">return</span>
+    mid = (lo + hi) // <span class="n">2</span>
     merge_sort(arr, lo, mid)
     merge_sort(arr, mid, hi)
     left = arr[lo:mid]
     right = arr[mid:hi]
-    i = j = 0
+    i = j = <span class="n">0</span>
     k = lo
-    while i &lt; len(left) and j &lt; len(right):
-        if left[i] &lt;= right[j]:
+    <span class="k">while</span> i &lt; <span class="b">len</span>(left) <span class="k">and</span> j &lt; <span class="b">len</span>(right):
+        <span class="k">if</span> left[i] &lt;= right[j]:
             arr[k] = left[i]
-            i += 1
-        else:
+            i += <span class="n">1</span>
+        <span class="k">else</span>:
             arr[k] = right[j]
-            j += 1
-        k += 1
-    while i &lt; len(left):
+            j += <span class="n">1</span>
+        k += <span class="n">1</span>
+    <span class="k">while</span> i &lt; <span class="b">len</span>(left):
         arr[k] = left[i]
-        i += 1
-        k += 1
-    while j &lt; len(right):
+        i += <span class="n">1</span>
+        k += <span class="n">1</span>
+    <span class="k">while</span> j &lt; <span class="b">len</span>(right):
         arr[k] = right[j]
-        j += 1
-        k += 1
+        j += <span class="n">1</span>
+        k += <span class="n">1</span>
 
 
-arr = [5, 2, 9, 1, 7, 3]
-merge_sort(arr, 0, len(arr))
-print(arr)</code></pre>
+arr = [<span class="n">5</span>, <span class="n">2</span>, <span class="n">9</span>, <span class="n">1</span>, <span class="n">7</span>, <span class="n">3</span>]
+merge_sort(arr, <span class="n">0</span>, <span class="b">len</span>(arr))
+<span class="b">print</span>(arr)</code></pre>
 
-    <h2>When to use Merge Sort</h2>
-    <p>When you need a guaranteed O(n log n) running time or a stable sort, and the extra memory is acceptable. Switch the visualizer to the Recursion tree view to see the calls split and merge.</p>
+      <h2>When to use Merge Sort</h2>
+      <p>When you need a guaranteed O(n log n) running time or a stable sort, and the extra memory is acceptable. Switch the visualizer to the Recursion tree view to see the calls split and merge.</p>
 
-    <nav class="related" aria-label="Other algorithms">
-      <h2>More sorting &amp; searching algorithms</h2>
-      <ul>
-        <li><a href="/algorithms/bubble-sort/">Bubble Sort</a></li>
-        <li><a href="/algorithms/insertion-sort/">Insertion Sort</a></li>
-        <li><a href="/algorithms/quick-sort/">Quick Sort</a></li>
-        <li><a href="/algorithms/binary-search/">Binary Search</a></li>
-        <li><a href="/algorithms/two-pointers/">Two Pointers</a></li>
-        <li><a href="/algorithms/sliding-window/">Sliding Window</a></li>
-        <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
-        <li><a href="/algorithms/heap-sort/">Heap Sort</a></li>
-        <li><a href="/algorithms/counting-sort/">Counting Sort</a></li>
-        <li><a href="/algorithms/linear-search/">Linear Search</a></li>
-      </ul>
-    </nav>
+      <nav class="related" aria-label="Other algorithms">
+        <h2>More sorting &amp; searching algorithms</h2>
+        <ul>
+          <li><a href="/algorithms/bubble-sort/">Bubble Sort</a></li>
+          <li><a href="/algorithms/insertion-sort/">Insertion Sort</a></li>
+          <li><a href="/algorithms/quick-sort/">Quick Sort</a></li>
+          <li><a href="/algorithms/binary-search/">Binary Search</a></li>
+          <li><a href="/algorithms/two-pointers/">Two Pointers</a></li>
+          <li><a href="/algorithms/sliding-window/">Sliding Window</a></li>
+          <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
+          <li><a href="/algorithms/heap-sort/">Heap Sort</a></li>
+          <li><a href="/algorithms/counting-sort/">Counting Sort</a></li>
+          <li><a href="/algorithms/linear-search/">Linear Search</a></li>
+        </ul>
+      </nav>
+    </div>
   </main>
   <footer class="site-footer">
     <p>Code Visualizer steps through your own Python code and shows each step as arrays, tables, trees and call stacks. <a href="/">Open the visualizer</a>.</p>

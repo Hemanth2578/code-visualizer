@@ -75,56 +75,74 @@
       <a class="header-cta" href="/">Open the visualizer</a>
     </nav>
   </header>
-  <main class="article">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Linear Search</span></nav>
-    <h1>Linear Search in Python, step by step</h1>
-    <p class="lead">Linear search checks each element in order until it finds the target or reaches the end. It works on any list, sorted or not, and needs no setup. Its cost grows in proportion to the length of the list.</p>
-    <p><a class="button" href="/?algorithm=linear_search">Step through Linear Search in the visualizer</a></p>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Linear Search</span></nav>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Sorting &amp; searching</p>
+        <h1>Linear Search in Python, step by step</h1>
+        <p class="lead">Linear search checks each element in order until it finds the target or reaches the end. It works on any list, sorted or not, and needs no setup. Its cost grows in proportion to the length of the list.</p>
+        <p><a class="button" href="/?algorithm=linear_search"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg> Step through Linear Search in the visualizer</a></p>
+      </div>
+      <figure class="hero-art">
+        <svg viewBox="0 0 396 208" role="img" aria-label="Bar chart. Example input: [4, 8, 15, 16, 23, 42], looking for 23">
+          <defs>
+            <linearGradient id="bar-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--bar-top)"/><stop offset="1" style="stop-color:var(--bar)"/></linearGradient>
+            <linearGradient id="hot-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--current-flash)"/><stop offset="1" style="stop-color:var(--current-edge)"/></linearGradient>
+          </defs>
+          <rect class="bar" x="0" y="162" width="56" height="14" rx="8"/><text class="val" x="28" y="154" text-anchor="middle">4</text><text class="idx" x="28" y="198" text-anchor="middle">0</text><rect class="bar" x="68" y="147" width="56" height="29" rx="8"/><text class="val" x="96" y="139" text-anchor="middle">8</text><text class="idx" x="96" y="198" text-anchor="middle">1</text><rect class="bar" x="136" y="122" width="56" height="54" rx="8"/><text class="val" x="164" y="114" text-anchor="middle">15</text><text class="idx" x="164" y="198" text-anchor="middle">2</text><rect class="bar" x="204" y="119" width="56" height="57" rx="8"/><text class="val" x="232" y="111" text-anchor="middle">16</text><text class="idx" x="232" y="198" text-anchor="middle">3</text><rect class="bar hot" x="272" y="94" width="56" height="82" rx="8"/><text class="val" x="300" y="86" text-anchor="middle">23</text><text class="idx" x="300" y="198" text-anchor="middle">4</text><rect class="bar" x="340" y="26" width="56" height="150" rx="8"/><text class="val" x="368" y="18" text-anchor="middle">42</text><text class="idx" x="368" y="198" text-anchor="middle">5</text>
+        </svg>
+        <figcaption>Example input: [4, 8, 15, 16, 23, 42], looking for 23</figcaption>
+      </figure>
+    </section>
+    <div class="article">
+      <h2>How Linear Search works</h2>
+      <ol class="steps">
+        <li>Start at index 0.</li>
+        <li>Compare arr[i] with the target.</li>
+        <li>On a match, record the index and stop.</li>
+        <li>If the end is reached with no match, the result stays at -1.</li>
+      </ol>
 
-    <h2>How Linear Search works</h2>
-    <ol>
-      <li>Start at index 0.</li>
-      <li>Compare arr[i] with the target.</li>
-      <li>On a match, record the index and stop.</li>
-      <li>If the end is reached with no match, the result stays at -1.</li>
-    </ol>
+      <h2>Linear Search time and space complexity</h2>
+      <dl class="stats">
+        <div><dt>Best case</dt><dd>O(1)</dd></div>
+        <div><dt>Average case</dt><dd>O(n)</dd></div>
+        <div><dt>Worst case</dt><dd>O(n)</dd></div>
+        <div><dt>Space</dt><dd>O(1)</dd></div>
+      </dl>
+      <p>Best case is a match at the first element; worst case is a missing target.</p>
 
-    <h2>Linear Search time and space complexity</h2>
-    <table>
-      <thead><tr><th scope="col">Best case</th><th scope="col">Average case</th><th scope="col">Worst case</th><th scope="col">Space</th></tr></thead>
-      <tbody><tr><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr></tbody>
-    </table>
-    <p>Best case is a match at the first element; worst case is a missing target.</p>
-
-    <h2>Linear Search in Python</h2>
-    <p>This is the program the visualizer loads for Linear Search. It runs on a small fixed input, so every step stays easy to follow.</p>
-    <pre><code>arr = [4, 8, 15, 16, 23, 42]
-target = 23
-found = -1
-for i in range(len(arr)):
-    if arr[i] == target:
+      <h2>Linear Search in Python</h2>
+      <p>This is the program the visualizer loads for Linear Search. It runs on a small fixed input, so every step stays easy to follow.</p>
+      <pre><code>arr = [<span class="n">4</span>, <span class="n">8</span>, <span class="n">15</span>, <span class="n">16</span>, <span class="n">23</span>, <span class="n">42</span>]
+target = <span class="n">23</span>
+found = -<span class="n">1</span>
+<span class="k">for</span> i <span class="k">in</span> <span class="b">range</span>(<span class="b">len</span>(arr)):
+    <span class="k">if</span> arr[i] == target:
         found = i
-        break
-print(found)</code></pre>
+        <span class="k">break</span>
+<span class="b">print</span>(found)</code></pre>
 
-    <h2>When to use Linear Search</h2>
-    <p>Unsorted data, short lists, and one-off lookups where sorting first would cost more than scanning. For repeated lookups in sorted data, use binary search.</p>
+      <h2>When to use Linear Search</h2>
+      <p>Unsorted data, short lists, and one-off lookups where sorting first would cost more than scanning. For repeated lookups in sorted data, use binary search.</p>
 
-    <nav class="related" aria-label="Other algorithms">
-      <h2>More sorting &amp; searching algorithms</h2>
-      <ul>
-        <li><a href="/algorithms/bubble-sort/">Bubble Sort</a></li>
-        <li><a href="/algorithms/insertion-sort/">Insertion Sort</a></li>
-        <li><a href="/algorithms/merge-sort/">Merge Sort</a></li>
-        <li><a href="/algorithms/quick-sort/">Quick Sort</a></li>
-        <li><a href="/algorithms/binary-search/">Binary Search</a></li>
-        <li><a href="/algorithms/two-pointers/">Two Pointers</a></li>
-        <li><a href="/algorithms/sliding-window/">Sliding Window</a></li>
-        <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
-        <li><a href="/algorithms/heap-sort/">Heap Sort</a></li>
-        <li><a href="/algorithms/counting-sort/">Counting Sort</a></li>
-      </ul>
-    </nav>
+      <nav class="related" aria-label="Other algorithms">
+        <h2>More sorting &amp; searching algorithms</h2>
+        <ul>
+          <li><a href="/algorithms/bubble-sort/">Bubble Sort</a></li>
+          <li><a href="/algorithms/insertion-sort/">Insertion Sort</a></li>
+          <li><a href="/algorithms/merge-sort/">Merge Sort</a></li>
+          <li><a href="/algorithms/quick-sort/">Quick Sort</a></li>
+          <li><a href="/algorithms/binary-search/">Binary Search</a></li>
+          <li><a href="/algorithms/two-pointers/">Two Pointers</a></li>
+          <li><a href="/algorithms/sliding-window/">Sliding Window</a></li>
+          <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
+          <li><a href="/algorithms/heap-sort/">Heap Sort</a></li>
+          <li><a href="/algorithms/counting-sort/">Counting Sort</a></li>
+        </ul>
+      </nav>
+    </div>
   </main>
   <footer class="site-footer">
     <p>Code Visualizer steps through your own Python code and shows each step as arrays, tables, trees and call stacks. <a href="/">Open the visualizer</a>.</p>

@@ -75,59 +75,77 @@
       <a class="header-cta" href="/">Open the visualizer</a>
     </nav>
   </header>
-  <main class="article">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Bubble Sort</span></nav>
-    <h1>Bubble Sort in Python, step by step</h1>
-    <p class="lead">Bubble sort repeatedly compares neighbouring elements and swaps them when they are out of order. After each pass, the largest remaining value has moved to the end of the unsorted part. It is simple, which makes it a good first sorting algorithm to trace, but it is too slow for large inputs.</p>
-    <p><a class="button" href="/?algorithm=bubble_sort">Step through Bubble Sort in the visualizer</a></p>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Bubble Sort</span></nav>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Sorting &amp; searching</p>
+        <h1>Bubble Sort in Python, step by step</h1>
+        <p class="lead">Bubble sort repeatedly compares neighbouring elements and swaps them when they are out of order. After each pass, the largest remaining value has moved to the end of the unsorted part. It is simple, which makes it a good first sorting algorithm to trace, but it is too slow for large inputs.</p>
+        <p><a class="button" href="/?algorithm=bubble_sort"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg> Step through Bubble Sort in the visualizer</a></p>
+      </div>
+      <figure class="hero-art">
+        <svg viewBox="0 0 396 208" role="img" aria-label="Bar chart. Example input: [5, 2, 9, 1, 7, 3]">
+          <defs>
+            <linearGradient id="bar-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--bar-top)"/><stop offset="1" style="stop-color:var(--bar)"/></linearGradient>
+            <linearGradient id="hot-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--current-flash)"/><stop offset="1" style="stop-color:var(--current-edge)"/></linearGradient>
+          </defs>
+          <rect class="bar" x="0" y="93" width="56" height="83" rx="8"/><text class="val" x="28" y="85" text-anchor="middle">5</text><text class="idx" x="28" y="198" text-anchor="middle">0</text><rect class="bar" x="68" y="143" width="56" height="33" rx="8"/><text class="val" x="96" y="135" text-anchor="middle">2</text><text class="idx" x="96" y="198" text-anchor="middle">1</text><rect class="bar" x="136" y="26" width="56" height="150" rx="8"/><text class="val" x="164" y="18" text-anchor="middle">9</text><text class="idx" x="164" y="198" text-anchor="middle">2</text><rect class="bar" x="204" y="159" width="56" height="17" rx="8"/><text class="val" x="232" y="151" text-anchor="middle">1</text><text class="idx" x="232" y="198" text-anchor="middle">3</text><rect class="bar" x="272" y="59" width="56" height="117" rx="8"/><text class="val" x="300" y="51" text-anchor="middle">7</text><text class="idx" x="300" y="198" text-anchor="middle">4</text><rect class="bar" x="340" y="126" width="56" height="50" rx="8"/><text class="val" x="368" y="118" text-anchor="middle">3</text><text class="idx" x="368" y="198" text-anchor="middle">5</text>
+        </svg>
+        <figcaption>Example input: [5, 2, 9, 1, 7, 3]</figcaption>
+      </figure>
+    </section>
+    <div class="article">
+      <h2>How Bubble Sort works</h2>
+      <ol class="steps">
+        <li>Start at the left and compare each pair of neighbours, arr[j] and arr[j + 1].</li>
+        <li>If the left value is larger, swap the two.</li>
+        <li>After one full pass, the largest value of the unsorted part sits at its end, so the next pass can stop one place earlier.</li>
+        <li>If a whole pass makes no swaps, the list is sorted and the loop stops. That early exit is what gives the O(n) best case.</li>
+      </ol>
 
-    <h2>How Bubble Sort works</h2>
-    <ol>
-      <li>Start at the left and compare each pair of neighbours, arr[j] and arr[j + 1].</li>
-      <li>If the left value is larger, swap the two.</li>
-      <li>After one full pass, the largest value of the unsorted part sits at its end, so the next pass can stop one place earlier.</li>
-      <li>If a whole pass makes no swaps, the list is sorted and the loop stops. That early exit is what gives the O(n) best case.</li>
-    </ol>
+      <h2>Bubble Sort time and space complexity</h2>
+      <dl class="stats">
+        <div><dt>Best case</dt><dd>O(n)</dd></div>
+        <div><dt>Average case</dt><dd>O(n²)</dd></div>
+        <div><dt>Worst case</dt><dd>O(n²)</dd></div>
+        <div><dt>Space</dt><dd>O(1)</dd></div>
+      </dl>
+      <p>Best case is an already sorted input, and needs the early exit when a pass makes no swaps.</p>
 
-    <h2>Bubble Sort time and space complexity</h2>
-    <table>
-      <thead><tr><th scope="col">Best case</th><th scope="col">Average case</th><th scope="col">Worst case</th><th scope="col">Space</th></tr></thead>
-      <tbody><tr><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr></tbody>
-    </table>
-    <p>Best case is an already sorted input, and needs the early exit when a pass makes no swaps.</p>
+      <h2>Bubble Sort in Python</h2>
+      <p>This is the program the visualizer loads for Bubble Sort. It runs on a small fixed input, so every step stays easy to follow.</p>
+      <pre><code>arr = [<span class="n">5</span>, <span class="n">2</span>, <span class="n">9</span>, <span class="n">1</span>, <span class="n">7</span>, <span class="n">3</span>]
+n = <span class="b">len</span>(arr)
+<span class="k">for</span> i <span class="k">in</span> <span class="b">range</span>(n):
+    swapped = <span class="k">False</span>
+    <span class="k">for</span> j <span class="k">in</span> <span class="b">range</span>(n - <span class="n">1</span> - i):
+        <span class="k">if</span> arr[j] &gt; arr[j + <span class="n">1</span>]:
+            arr[j], arr[j + <span class="n">1</span>] = arr[j + <span class="n">1</span>], arr[j]
+            swapped = <span class="k">True</span>
+    <span class="k">if</span> <span class="k">not</span> swapped:
+        <span class="k">break</span>
+<span class="b">print</span>(arr)</code></pre>
 
-    <h2>Bubble Sort in Python</h2>
-    <p>This is the program the visualizer loads for Bubble Sort. It runs on a small fixed input, so every step stays easy to follow.</p>
-    <pre><code>arr = [5, 2, 9, 1, 7, 3]
-n = len(arr)
-for i in range(n):
-    swapped = False
-    for j in range(n - 1 - i):
-        if arr[j] &gt; arr[j + 1]:
-            arr[j], arr[j + 1] = arr[j + 1], arr[j]
-            swapped = True
-    if not swapped:
-        break
-print(arr)</code></pre>
+      <h2>When to use Bubble Sort</h2>
+      <p>Mostly for learning, and for tiny or nearly sorted inputs. For anything large, use merge sort, quick sort or Python&#x27;s built-in sorted().</p>
 
-    <h2>When to use Bubble Sort</h2>
-    <p>Mostly for learning, and for tiny or nearly sorted inputs. For anything large, use merge sort, quick sort or Python&#x27;s built-in sorted().</p>
-
-    <nav class="related" aria-label="Other algorithms">
-      <h2>More sorting &amp; searching algorithms</h2>
-      <ul>
-        <li><a href="/algorithms/insertion-sort/">Insertion Sort</a></li>
-        <li><a href="/algorithms/merge-sort/">Merge Sort</a></li>
-        <li><a href="/algorithms/quick-sort/">Quick Sort</a></li>
-        <li><a href="/algorithms/binary-search/">Binary Search</a></li>
-        <li><a href="/algorithms/two-pointers/">Two Pointers</a></li>
-        <li><a href="/algorithms/sliding-window/">Sliding Window</a></li>
-        <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
-        <li><a href="/algorithms/heap-sort/">Heap Sort</a></li>
-        <li><a href="/algorithms/counting-sort/">Counting Sort</a></li>
-        <li><a href="/algorithms/linear-search/">Linear Search</a></li>
-      </ul>
-    </nav>
+      <nav class="related" aria-label="Other algorithms">
+        <h2>More sorting &amp; searching algorithms</h2>
+        <ul>
+          <li><a href="/algorithms/insertion-sort/">Insertion Sort</a></li>
+          <li><a href="/algorithms/merge-sort/">Merge Sort</a></li>
+          <li><a href="/algorithms/quick-sort/">Quick Sort</a></li>
+          <li><a href="/algorithms/binary-search/">Binary Search</a></li>
+          <li><a href="/algorithms/two-pointers/">Two Pointers</a></li>
+          <li><a href="/algorithms/sliding-window/">Sliding Window</a></li>
+          <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
+          <li><a href="/algorithms/heap-sort/">Heap Sort</a></li>
+          <li><a href="/algorithms/counting-sort/">Counting Sort</a></li>
+          <li><a href="/algorithms/linear-search/">Linear Search</a></li>
+        </ul>
+      </nav>
+    </div>
   </main>
   <footer class="site-footer">
     <p>Code Visualizer steps through your own Python code and shows each step as arrays, tables, trees and call stacks. <a href="/">Open the visualizer</a>.</p>
