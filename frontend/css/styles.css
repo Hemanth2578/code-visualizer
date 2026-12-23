@@ -1003,6 +1003,55 @@ table.grid td.current { box-shadow: inset 0 0 0 2px var(--accent-ink), 0 0 12px 
   .speed { margin-left: auto; }
 }
 
+/* The shortcut chips need room; below this they would crowd the title. */
+@media (max-width: 1024px) {
+  .shortcuts { display: none; }
+}
+
+/* Phones and small tablets: one column, and the page scrolls normally instead of
+   each pane scrolling inside a fixed-height frame. */
+@media (max-width: 900px) {
+  html, body { height: auto; }
+  body { min-height: 100%; }
+  .layout { display: flex; flex-direction: column; flex: none; }
+  .pane { min-height: auto; }
+
+  .app-header { padding: 10px 14px; }
+  .app-header h1 { font-size: 15.5px; }
+
+  /* The picker takes the free width; the run status drops to its own line. */
+  .pane-head { flex-wrap: wrap; row-gap: 8px; }
+  .pane-head select#algorithm { flex: 1 1 150px; min-width: 0; }
+  .pane-head .status { order: 3; flex-basis: 100%; text-align: left; white-space: normal; }
+  #run-btn { min-height: 44px; }
+
+  /* Fixed heights, since a pane no longer fills the screen. */
+  .editor-host { flex: none; height: min(52vh, 380px); }
+  .view { flex: none; min-height: 280px; }
+  .tab-panels { flex: none; max-height: 340px; }
+
+  /* The tab row scrolls sideways instead of clipping its last tabs. */
+  .tabs { align-self: stretch; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: none; min-height: 40px; }
+
+  /* Playback becomes a toolbar at the bottom of the panel that stays on screen while
+     the panel is in view, with touch-sized buttons. Only the visual order changes. */
+  .player {
+    order: 10;
+    position: sticky;
+    bottom: 8px;
+    z-index: 5;
+    box-shadow: var(--shadow);
+  }
+  .transport button { min-width: 44px; height: 44px; }
+  .transport .play { min-width: 92px; }
+  .speed select { min-height: 44px; }
+  .player input[type="range"] { margin: 14px 0; }
+  .player input[type="range"]::-webkit-slider-thumb { width: 22px; height: 22px; }
+  .binding select { flex: 1 1 auto; min-height: 40px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
