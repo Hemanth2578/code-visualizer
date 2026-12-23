@@ -3,7 +3,6 @@
   "framework": null,
   "buildCommand": null,
   "outputDirectory": "frontend",
-  "trailingSlash": true,
   "functions": {
     "api/index.py": {
       "includeFiles": "{backend,frontend}/**",
