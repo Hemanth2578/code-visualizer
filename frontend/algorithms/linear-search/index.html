@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linear Search Visualizer: Step Through Python Code</title>
+  <meta name="description" content="See linear search work step by step. Run the Python code and watch the index move through the array until it finds the target or reaches the end.">
+  <link rel="canonical" href="https://code-visualizer-flame.vercel.app/algorithms/linear-search/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Visualizer">
+  <meta property="og:title" content="Linear Search Visualizer: Step Through Python Code">
+  <meta property="og:description" content="See linear search work step by step. Run the Python code and watch the index move through the array until it finds the target or reaches the end.">
+  <meta property="og:url" content="https://code-visualizer-flame.vercel.app/algorithms/linear-search/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:,">
+  <script>
+    // Same rule as the app: the saved choice, else the system setting.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("cv-theme"); } catch (e) {}
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/article.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Linear Search in Python, step by step",
+  "description": "See linear search work step by step. Run the Python code and watch the index move through the array until it finds the target or reaches the end.",
+  "url": "https://code-visualizer-flame.vercel.app/algorithms/linear-search/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Code Visualizer",
+    "url": "https://code-visualizer-flame.vercel.app/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Code Visualizer",
+      "item": "https://code-visualizer-flame.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Algorithms",
+      "item": "https://code-visualizer-flame.vercel.app/algorithms/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Linear Search",
+      "item": "https://code-visualizer-flame.vercel.app/algorithms/linear-search/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Code Visualizer</a>
+    <nav aria-label="Main">
+      <a href="/algorithms/">Algorithms</a>
+      <a class="header-cta" href="/">Open the visualizer</a>
+    </nav>
+  </header>
+  <main class="article">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Linear Search</span></nav>
+    <h1>Linear Search in Python, step by step</h1>
+    <p class="lead">Linear search checks each element in order until it finds the target or reaches the end. It works on any list, sorted or not, and needs no setup. Its cost grows in proportion to the length of the list.</p>
+    <p><a class="button" href="/?algorithm=linear_search">Step through Linear Search in the visualizer</a></p>
+
+    <h2>How Linear Search works</h2>
+    <ol>
+      <li>Start at index 0.</li>
+      <li>Compare arr[i] with the target.</li>
+      <li>On a match, record the index and stop.</li>
+      <li>If the end is reached with no match, the result stays at -1.</li>
+    </ol>
+
+    <h2>Linear Search time and space complexity</h2>
+    <table>
+      <thead><tr><th scope="col">Best case</th><th scope="col">Average case</th><th scope="col">Worst case</th><th scope="col">Space</th></tr></thead>
+      <tbody><tr><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr></tbody>
+    </table>
+    <p>Best case is a match at the first element; worst case is a missing target.</p>
+
+    <h2>Linear Search in Python</h2>
+    <p>This is the program the visualizer loads for Linear Search. It runs on a small fixed input, so every step stays easy to follow.</p>
+    <pre><code>arr = [4, 8, 15, 16, 23, 42]
+target = 23
+found = -1
+for i in range(len(arr)):
+    if arr[i] == target:
+        found = i
+        break
+print(found)</code></pre>
+
+    <h2>When to use Linear Search</h2>
+    <p>Unsorted data, short lists, and one-off lookups where sorting first would cost more than scanning. For repeated lookups in sorted data, use binary search.</p>
+
+    <nav class="related" aria-label="Other algorithms">
+      <h2>More sorting &amp; searching algorithms</h2>
+      <ul>
+        <li><a href="/algorithms/bubble-sort/">Bubble Sort</a></li>
+        <li><a href="/algorithms/insertion-sort/">Insertion Sort</a></li>
+        <li><a href="/algorithms/merge-sort/">Merge Sort</a></li>
+        <li><a href="/algorithms/quick-sort/">Quick Sort</a></li>
+        <li><a href="/algorithms/binary-search/">Binary Search</a></li>
+        <li><a href="/algorithms/two-pointers/">Two Pointers</a></li>
+        <li><a href="/algorithms/sliding-window/">Sliding Window</a></li>
+        <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
+        <li><a href="/algorithms/heap-sort/">Heap Sort</a></li>
+        <li><a href="/algorithms/counting-sort/">Counting Sort</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <p>Code Visualizer steps through your own Python code and shows each step as arrays, tables, trees and call stacks. <a href="/">Open the visualizer</a>.</p>
+  </footer>
+</body>
+</html>

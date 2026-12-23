@@ -145,6 +145,34 @@ print(dp[m][n])
 
 This prints `4`. There is one small program like these for every catalog entry in `backend/tests/examples/`.
 
+## Measuring traffic
+
+Only the hosted site is measured. Nothing is recorded when you run the app locally or in Docker.
+
+| Question | Where to look |
+|---|---|
+| Which searches show the site, and how many click through? | Google Search Console → Performance |
+| Is the site indexed? | Google Search Console → Pages |
+| How many visits, and from which referrers? | Vercel dashboard → Analytics (page views only, no cookies) |
+
+Setup, once per deployment:
+
+1. In `frontend/index.html`, replace `TOKEN_FROM_SEARCH_CONSOLE` with the token Search Console shows when you add the site as a URL-prefix property.
+2. Enable Web Analytics for the project in the Vercel dashboard.
+3. Deploy, then click Verify in Search Console.
+
+## Algorithm pages
+
+Each algorithm that has an entry in `backend/app/catalog/pages.json` gets its own page at `/algorithms/<name>/`, plus an index at `/algorithms/` and `/sitemap.xml`. They are plain HTML files in `frontend/`, built from the catalog and `pages.json`, so search engines can read them without running JavaScript. The "Step through" button on each page opens `/?algorithm=<id>`.
+
+To add or change a page:
+
+1. Edit `backend/app/catalog/pages.json`. An entry needs `description` (110–160 characters), `summary`, `how_it_works` (at least 3 steps) and `use_when`. The id must exist in the catalog. Complexities and the example program come from the catalog.
+2. Run `python scripts/build_pages.py` and commit the generated files in `frontend/algorithms/` and `frontend/sitemap.xml`.
+3. `pytest` fails if the committed files are stale. `python scripts/build_pages.py --check` does the same check on its own.
+
+The site URL in the canonical links and the sitemap is `DEFAULT_SITE_URL` in `backend/app/config.py`. Override it with `CODEVIZ_SITE_URL`, and rebuild, if the site moves to another domain.
+
 ## Layout
 
 ```
@@ -155,6 +183,9 @@ backend/app/catalog/             algorithms.json and its loader
 backend/app/tracer/runner.py     spawns the isolated child process, enforces the timeout
 backend/app/tracer/tracer.py     sys.settrace tracer that runs inside the child
 backend/app/tracer/serialize.py  size-capped snapshots of values
+backend/app/pages.py             renders the algorithm pages and the sitemap
+backend/app/catalog/pages.json   text of each algorithm page
+scripts/build_pages.py           writes frontend/algorithms/ and frontend/sitemap.xml
 backend/tests/                   pytest suite
 backend/tests/examples/          one reference program per catalog entry
 frontend/                        HTML, CSS and ES modules; CodeMirror 5 from a CDN

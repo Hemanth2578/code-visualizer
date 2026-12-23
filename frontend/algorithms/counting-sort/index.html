@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counting Sort Visualizer: Step Through Python Code</title>
+  <meta name="description" content="Step through counting sort in Python. Watch it count each value, then write the values back in order without ever comparing two elements.">
+  <link rel="canonical" href="https://code-visualizer-flame.vercel.app/algorithms/counting-sort/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Visualizer">
+  <meta property="og:title" content="Counting Sort Visualizer: Step Through Python Code">
+  <meta property="og:description" content="Step through counting sort in Python. Watch it count each value, then write the values back in order without ever comparing two elements.">
+  <meta property="og:url" content="https://code-visualizer-flame.vercel.app/algorithms/counting-sort/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:,">
+  <script>
+    // Same rule as the app: the saved choice, else the system setting.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("cv-theme"); } catch (e) {}
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/article.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Counting Sort in Python, step by step",
+  "description": "Step through counting sort in Python. Watch it count each value, then write the values back in order without ever comparing two elements.",
+  "url": "https://code-visualizer-flame.vercel.app/algorithms/counting-sort/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Code Visualizer",
+    "url": "https://code-visualizer-flame.vercel.app/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Code Visualizer",
+      "item": "https://code-visualizer-flame.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Algorithms",
+      "item": "https://code-visualizer-flame.vercel.app/algorithms/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Counting Sort",
+      "item": "https://code-visualizer-flame.vercel.app/algorithms/counting-sort/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Code Visualizer</a>
+    <nav aria-label="Main">
+      <a href="/algorithms/">Algorithms</a>
+      <a class="header-cta" href="/">Open the visualizer</a>
+    </nav>
+  </header>
+  <main class="article">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Counting Sort</span></nav>
+    <h1>Counting Sort in Python, step by step</h1>
+    <p class="lead">Counting sort does not compare values. It counts how many times each value occurs, then writes the values out in order. That makes it O(n + k), where k is the range of the values, so it beats comparison sorts when k is small. This version handles non-negative integers.</p>
+    <p><a class="button" href="/?algorithm=counting_sort">Step through Counting Sort in the visualizer</a></p>
+
+    <h2>How Counting Sort works</h2>
+    <ol>
+      <li>Find the largest value and make a count list with one slot for every value from 0 up to it.</li>
+      <li>Walk the input once and add one to count[x] for every value x.</li>
+      <li>Walk the count list in order, and append each value as many times as its count says.</li>
+    </ol>
+
+    <h2>Counting Sort time and space complexity</h2>
+    <table>
+      <thead><tr><th scope="col">Best case</th><th scope="col">Average case</th><th scope="col">Worst case</th><th scope="col">Space</th></tr></thead>
+      <tbody><tr><td>O(n + k)</td><td>O(n + k)</td><td>O(n + k)</td><td>O(n + k)</td></tr></tbody>
+    </table>
+    <p>k is the range of the values. Space is the count array plus the output.</p>
+
+    <h2>Counting Sort in Python</h2>
+    <p>This is the program the visualizer loads for Counting Sort. It runs on a small fixed input, so every step stays easy to follow.</p>
+    <pre><code>arr = [4, 2, 2, 8, 3, 3, 1]
+k = max(arr) + 1
+count = [0] * k
+for x in arr:
+    count[x] += 1
+out = []
+for value in range(k):
+    for _ in range(count[value]):
+        out.append(value)
+print(out)</code></pre>
+
+    <h2>When to use Counting Sort</h2>
+    <p>Small ranges of integers, such as ages, scores or digits. If the range is much larger than the number of items, the count list wastes time and memory.</p>
+
+    <nav class="related" aria-label="Other algorithms">
+      <h2>More sorting &amp; searching algorithms</h2>
+      <ul>
+        <li><a href="/algorithms/bubble-sort/">Bubble Sort</a></li>
+        <li><a href="/algorithms/insertion-sort/">Insertion Sort</a></li>
+        <li><a href="/algorithms/merge-sort/">Merge Sort</a></li>
+        <li><a href="/algorithms/quick-sort/">Quick Sort</a></li>
+        <li><a href="/algorithms/binary-search/">Binary Search</a></li>
+        <li><a href="/algorithms/two-pointers/">Two Pointers</a></li>
+        <li><a href="/algorithms/sliding-window/">Sliding Window</a></li>
+        <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
+        <li><a href="/algorithms/heap-sort/">Heap Sort</a></li>
+        <li><a href="/algorithms/linear-search/">Linear Search</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <p>Code Visualizer steps through your own Python code and shows each step as arrays, tables, trees and call stacks. <a href="/">Open the visualizer</a>.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,128 @@
+{
+  "bubble_sort": {
+    "description": "See how bubble sort works step by step. Run the Python code, watch neighbouring values swap in the array view, and compare its O(n) best case with O(n²).",
+    "summary": "Bubble sort repeatedly compares neighbouring elements and swaps them when they are out of order. After each pass, the largest remaining value has moved to the end of the unsorted part. It is simple, which makes it a good first sorting algorithm to trace, but it is too slow for large inputs.",
+    "how_it_works": [
+      "Start at the left and compare each pair of neighbours, arr[j] and arr[j + 1].",
+      "If the left value is larger, swap the two.",
+      "After one full pass, the largest value of the unsorted part sits at its end, so the next pass can stop one place earlier.",
+      "If a whole pass makes no swaps, the list is sorted and the loop stops. That early exit is what gives the O(n) best case."
+    ],
+    "use_when": "Mostly for learning, and for tiny or nearly sorted inputs. For anything large, use merge sort, quick sort or Python's built-in sorted()."
+  },
+  "insertion_sort": {
+    "description": "Watch insertion sort build a sorted list one value at a time. Step through the Python code and see larger values shift right to make room for each new key.",
+    "summary": "Insertion sort builds a sorted prefix one element at a time. It takes the next value, shifts every larger value in the prefix one place to the right, and drops the value into the gap. It sorts in place and keeps equal values in their original order.",
+    "how_it_works": [
+      "Treat the first element as a sorted prefix of length one.",
+      "Take the next element as the key.",
+      "Shift every larger element in the prefix one position to the right.",
+      "Place the key in the gap, which extends the sorted prefix by one.",
+      "Repeat until the prefix covers the whole list."
+    ],
+    "use_when": "Good for short lists and for input that is already nearly sorted, where it does very little work. Hybrid sorts often switch to it for short sub-lists."
+  },
+  "selection_sort": {
+    "description": "Step through selection sort in Python. Watch it scan for the smallest value in the unsorted part and swap it into place, one position per round.",
+    "summary": "Selection sort splits the list into a sorted part on the left and an unsorted part on the right. Each round it finds the smallest value in the unsorted part and swaps it into the next position of the sorted part.",
+    "how_it_works": [
+      "Set m to the current position i.",
+      "Scan every position after i, and move m to any position that holds a smaller value.",
+      "Swap arr[i] with arr[m], so the smallest remaining value lands at position i.",
+      "Move i one place to the right and repeat until the list is sorted."
+    ],
+    "use_when": "It always scans the whole unsorted part, so sorted input gains nothing. Its one advantage is at most n - 1 swaps, which matters only when writing to memory is expensive. Otherwise prefer insertion sort or merge sort."
+  },
+  "merge_sort": {
+    "description": "Watch merge sort split a list in half, sort each half, and merge them back. Step through the Python code and see the recursive calls in the visualizer.",
+    "summary": "Merge sort splits the list in half, sorts each half recursively, then merges the two sorted halves into one sorted list. Because it always splits evenly, it takes O(n log n) time on every input. The price is O(n) extra space for the merge buffer.",
+    "how_it_works": [
+      "If the range holds one element or none, it is already sorted.",
+      "Find the middle, then sort the left half and the right half recursively.",
+      "Copy both sorted halves into the temporary lists left and right.",
+      "Repeatedly take the smaller front value and write it back. On a tie the left value goes first, which keeps equal values in their original order.",
+      "When one half runs out, copy the rest of the other half."
+    ],
+    "use_when": "When you need a guaranteed O(n log n) running time or a stable sort, and the extra memory is acceptable. Switch the visualizer to the Recursion tree view to see the calls split and merge."
+  },
+  "quick_sort": {
+    "description": "Step through quick sort in Python. Watch each partition move smaller values left of the pivot and larger ones right, then see both sides sorted recursively.",
+    "summary": "Quick sort picks a pivot, moves smaller values to its left and larger values to its right, then sorts each side recursively. On average it takes O(n log n) time and sorts in place. A consistently bad pivot degrades it to O(n²).",
+    "how_it_works": [
+      "Choose the last element of the range as the pivot.",
+      "Scan from the left and swap every value smaller than the pivot into a growing region at the start of the range.",
+      "Swap the pivot into the gap after that region. It is now in its final position.",
+      "Sort the part before the pivot and the part after it, each with the same steps."
+    ],
+    "use_when": "A common choice for sorting in memory, because it is fast on typical data and needs little extra space. With a last-element pivot an already sorted input is the worst case. Random or median-of-three pivots avoid it."
+  },
+  "heap_sort": {
+    "description": "Watch heap sort turn a list into a max-heap, then repeatedly move the largest value to the end. Step through the Python code and see each sift-down.",
+    "summary": "Heap sort first rearranges the list into a max-heap, where every parent is at least as large as its children. It then repeatedly swaps the largest value, at the front, to the end and restores the heap on the remaining items. It takes O(n log n) time with O(1) extra space, but it is not stable.",
+    "how_it_works": [
+      "Build a max-heap by sifting down each parent, from the last parent back to the root.",
+      "Swap the root, the largest value, with the last element of the heap.",
+      "Shrink the heap by one, which leaves the largest value in its final position.",
+      "Sift the new root down until the heap property holds again.",
+      "Repeat until the heap is empty."
+    ],
+    "use_when": "When you need a guaranteed O(n log n) bound without extra memory. Quick sort is often faster in practice, because heap sort jumps around memory."
+  },
+  "counting_sort": {
+    "description": "Step through counting sort in Python. Watch it count each value, then write the values back in order without ever comparing two elements.",
+    "summary": "Counting sort does not compare values. It counts how many times each value occurs, then writes the values out in order. That makes it O(n + k), where k is the range of the values, so it beats comparison sorts when k is small. This version handles non-negative integers.",
+    "how_it_works": [
+      "Find the largest value and make a count list with one slot for every value from 0 up to it.",
+      "Walk the input once and add one to count[x] for every value x.",
+      "Walk the count list in order, and append each value as many times as its count says."
+    ],
+    "use_when": "Small ranges of integers, such as ages, scores or digits. If the range is much larger than the number of items, the count list wastes time and memory."
+  },
+  "linear_search": {
+    "description": "See linear search work step by step. Run the Python code and watch the index move through the array until it finds the target or reaches the end.",
+    "summary": "Linear search checks each element in order until it finds the target or reaches the end. It works on any list, sorted or not, and needs no setup. Its cost grows in proportion to the length of the list.",
+    "how_it_works": [
+      "Start at index 0.",
+      "Compare arr[i] with the target.",
+      "On a match, record the index and stop.",
+      "If the end is reached with no match, the result stays at -1."
+    ],
+    "use_when": "Unsorted data, short lists, and one-off lookups where sorting first would cost more than scanning. For repeated lookups in sorted data, use binary search."
+  },
+  "binary_search": {
+    "description": "Watch binary search halve its range at every step. Run the Python code on a sorted array and see lo, mid and hi move until the target is found.",
+    "summary": "Binary search finds a target in a sorted list by repeatedly halving the range it still has to check. It compares the target with the middle element and discards the half that cannot contain it. That takes O(log n) steps, so a million items need about twenty comparisons.",
+    "how_it_works": [
+      "Set lo to the first index and hi to the last.",
+      "Compute mid as the middle of lo and hi.",
+      "If arr[mid] equals the target, the search is done.",
+      "If arr[mid] is smaller than the target, continue in the right half with lo = mid + 1. Otherwise continue in the left half with hi = mid - 1.",
+      "If lo passes hi, the target is not in the list and the result stays at -1."
+    ],
+    "use_when": "Any sorted array that you search more than once. The list must be sorted first. On unsorted data the answer can be wrong."
+  },
+  "two_pointers": {
+    "description": "Step through the two pointers technique in Python. Watch the left and right pointers close in on a pair that adds up to the target in a sorted array.",
+    "summary": "Two pointers walks a sorted list from both ends at once. The example looks for two numbers that add up to a target. If the sum is too small it moves the left pointer right, and if it is too large it moves the right pointer left. One pass is enough, so it takes O(n) time and O(1) space.",
+    "how_it_works": [
+      "Put the left pointer l at the start and the right pointer r at the end.",
+      "Add arr[l] and arr[r].",
+      "If the sum equals the target, the pair is found.",
+      "If the sum is smaller than the target, move l right to get a bigger sum. If it is larger, move r left to get a smaller one.",
+      "Stop when the pointers meet without finding a pair."
+    ],
+    "use_when": "Sorted arrays and problems about pairs, such as pair sum, or checking a palindrome from both ends. If the input is not sorted, sorting first costs O(n log n)."
+  },
+  "sliding_window": {
+    "description": "Watch a sliding window move across an array in Python. See how adding one value and dropping another keeps a running sum without re-adding every item.",
+    "summary": "Sliding window keeps a running value for a fixed-size block of the list, here the sum of k consecutive numbers. When the block moves one step right, it adds the new element and subtracts the one that left, instead of adding all k again. That turns an O(n·k) scan into O(n).",
+    "how_it_works": [
+      "Compute the sum of the first k elements. That is the first window, and also the best sum so far.",
+      "Move the right edge r one place to the right.",
+      "Add arr[r] to the window sum and subtract arr[r - k], the element that left the window.",
+      "Update the best sum if the new window beats it.",
+      "After the last position, best holds the largest sum of k consecutive elements."
+    ],
+    "use_when": "Questions about contiguous subarrays or substrings of a fixed or bounded length, such as the maximum sum of k items in a row."
+  }
+}

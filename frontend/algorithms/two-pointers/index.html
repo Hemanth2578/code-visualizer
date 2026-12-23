@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two Pointers Visualizer: Step Through Python Code</title>
+  <meta name="description" content="Step through the two pointers technique in Python. Watch the left and right pointers close in on a pair that adds up to the target in a sorted array.">
+  <link rel="canonical" href="https://code-visualizer-flame.vercel.app/algorithms/two-pointers/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Visualizer">
+  <meta property="og:title" content="Two Pointers Visualizer: Step Through Python Code">
+  <meta property="og:description" content="Step through the two pointers technique in Python. Watch the left and right pointers close in on a pair that adds up to the target in a sorted array.">
+  <meta property="og:url" content="https://code-visualizer-flame.vercel.app/algorithms/two-pointers/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:,">
+  <script>
+    // Same rule as the app: the saved choice, else the system setting.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("cv-theme"); } catch (e) {}
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/article.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Two Pointers in Python, step by step",
+  "description": "Step through the two pointers technique in Python. Watch the left and right pointers close in on a pair that adds up to the target in a sorted array.",
+  "url": "https://code-visualizer-flame.vercel.app/algorithms/two-pointers/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Code Visualizer",
+    "url": "https://code-visualizer-flame.vercel.app/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Code Visualizer",
+      "item": "https://code-visualizer-flame.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Algorithms",
+      "item": "https://code-visualizer-flame.vercel.app/algorithms/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Two Pointers",
+      "item": "https://code-visualizer-flame.vercel.app/algorithms/two-pointers/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Code Visualizer</a>
+    <nav aria-label="Main">
+      <a href="/algorithms/">Algorithms</a>
+      <a class="header-cta" href="/">Open the visualizer</a>
+    </nav>
+  </header>
+  <main class="article">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Two Pointers</span></nav>
+    <h1>Two Pointers in Python, step by step</h1>
+    <p class="lead">Two pointers walks a sorted list from both ends at once. The example looks for two numbers that add up to a target. If the sum is too small it moves the left pointer right, and if it is too large it moves the right pointer left. One pass is enough, so it takes O(n) time and O(1) space.</p>
+    <p><a class="button" href="/?algorithm=two_pointers">Step through Two Pointers in the visualizer</a></p>
+
+    <h2>How Two Pointers works</h2>
+    <ol>
+      <li>Put the left pointer l at the start and the right pointer r at the end.</li>
+      <li>Add arr[l] and arr[r].</li>
+      <li>If the sum equals the target, the pair is found.</li>
+      <li>If the sum is smaller than the target, move l right to get a bigger sum. If it is larger, move r left to get a smaller one.</li>
+      <li>Stop when the pointers meet without finding a pair.</li>
+    </ol>
+
+    <h2>Two Pointers time and space complexity</h2>
+    <table>
+      <thead><tr><th scope="col">Best case</th><th scope="col">Average case</th><th scope="col">Worst case</th><th scope="col">Space</th></tr></thead>
+      <tbody><tr><td>O(n)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr></tbody>
+    </table>
+    <p>For a single pass with two indices over a sorted array; sorting first costs O(n log n).</p>
+
+    <h2>Two Pointers in Python</h2>
+    <p>This is the program the visualizer loads for Two Pointers. It runs on a small fixed input, so every step stays easy to follow.</p>
+    <pre><code>arr = [1, 2, 4, 7, 11, 15]
+target = 15
+l, r = 0, len(arr) - 1
+pair = None
+while l &lt; r:
+    total = arr[l] + arr[r]
+    if total == target:
+        pair = (arr[l], arr[r])
+        break
+    if total &lt; target:
+        l += 1
+    else:
+        r -= 1
+print(pair)</code></pre>
+
+    <h2>When to use Two Pointers</h2>
+    <p>Sorted arrays and problems about pairs, such as pair sum, or checking a palindrome from both ends. If the input is not sorted, sorting first costs O(n log n).</p>
+
+    <nav class="related" aria-label="Other algorithms">
+      <h2>More sorting &amp; searching algorithms</h2>
+      <ul>
+        <li><a href="/algorithms/bubble-sort/">Bubble Sort</a></li>
+        <li><a href="/algorithms/insertion-sort/">Insertion Sort</a></li>
+        <li><a href="/algorithms/merge-sort/">Merge Sort</a></li>
+        <li><a href="/algorithms/quick-sort/">Quick Sort</a></li>
+        <li><a href="/algorithms/binary-search/">Binary Search</a></li>
+        <li><a href="/algorithms/sliding-window/">Sliding Window</a></li>
+        <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
+        <li><a href="/algorithms/heap-sort/">Heap Sort</a></li>
+        <li><a href="/algorithms/counting-sort/">Counting Sort</a></li>
+        <li><a href="/algorithms/linear-search/">Linear Search</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <p>Code Visualizer steps through your own Python code and shows each step as arrays, tables, trees and call stacks. <a href="/">Open the visualizer</a>.</p>
+  </footer>
+</body>
+</html>

@@ -1,7 +1,11 @@
-"""Execution limits. The event cap and timeout can be overridden with env vars."""
+"""Execution limits and the public site URL. The event cap, timeout and site URL
+can be overridden with env vars."""
 
 import os
 
+# Used for canonical links and the sitemap of the generated algorithm pages.
+# Changing it means rebuilding the pages: scripts/build_pages.py.
+DEFAULT_SITE_URL = "https://code-visualizer-flame.vercel.app"
 DEFAULT_MAX_EVENTS = 20_000
 DEFAULT_TIMEOUT_S = 5.0
 STDOUT_CAP_CHARS = 64 * 1024
@@ -26,3 +30,8 @@ def max_events() -> int:
 
 def timeout_s() -> float:
     return _positive(float, "CODEVIZ_TIMEOUT_S", DEFAULT_TIMEOUT_S)
+
+
+def site_url() -> str:
+    """The public base URL without a trailing slash."""
+    return os.environ.get("CODEVIZ_SITE_URL", DEFAULT_SITE_URL).rstrip("/")

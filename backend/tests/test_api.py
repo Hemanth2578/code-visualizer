@@ -111,3 +111,14 @@ def test_index_is_served(client):
     assert response.status_code == 200
     assert "Code Visualizer" in response.text
     assert client.get("/js/app.js").status_code == 200
+
+
+def test_index_has_search_console_verification(client):
+    assert 'name="google-site-verification"' in client.get("/").text
+
+
+def test_index_has_analytics_snippet(client):
+    text = client.get("/").text
+    assert "/_vercel/insights/script.js" in text
+    # Only the hosted site loads it, so local and Docker runs stay quiet.
+    assert "localhost" in text

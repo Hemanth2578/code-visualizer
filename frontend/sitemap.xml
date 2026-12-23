@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://code-visualizer-flame.vercel.app/</loc></url>
+  <url><loc>https://code-visualizer-flame.vercel.app/algorithms/</loc></url>
+  <url><loc>https://code-visualizer-flame.vercel.app/algorithms/bubble-sort/</loc></url>
+  <url><loc>https://code-visualizer-flame.vercel.app/algorithms/insertion-sort/</loc></url>
+  <url><loc>https://code-visualizer-flame.vercel.app/algorithms/merge-sort/</loc></url>
+  <url><loc>https://code-visualizer-flame.vercel.app/algorithms/quick-sort/</loc></url>
+  <url><loc>https://code-visualizer-flame.vercel.app/algorithms/binary-search/</loc></url>
+  <url><loc>https://code-visualizer-flame.vercel.app/algorithms/two-pointers/</loc></url>
+  <url><loc>https://code-visualizer-flame.vercel.app/algorithms/sliding-window/</loc></url>
+  <url><loc>https://code-visualizer-flame.vercel.app/algorithms/selection-sort/</loc></url>
+  <url><loc>https://code-visualizer-flame.vercel.app/algorithms/heap-sort/</loc></url>
+  <url><loc>https://code-visualizer-flame.vercel.app/algorithms/counting-sort/</loc></url>
+  <url><loc>https://code-visualizer-flame.vercel.app/algorithms/linear-search/</loc></url>
+</urlset>

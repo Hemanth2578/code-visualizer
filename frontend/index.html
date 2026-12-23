@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Replace with the token Google Search Console shows for this site before deploying. -->
+  <meta name="google-site-verification" content="TOKEN_FROM_SEARCH_CONSOLE">
   <title>Code Visualizer</title>
   <link rel="icon" href="data:,">
   <script>
@@ -40,6 +42,7 @@
       <span><kbd>Space</kbd> play / pause</span>
       <span><kbd>←</kbd><kbd>→</kbd> step</span>
     </div>
+    <a class="header-link" href="/algorithms/">Algorithms</a>
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
       <svg class="icon-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 1.2a7 7 0 108.6 8.6A5.6 5.6 0 016.2 1.2z"/></svg>
       <svg class="icon-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 .5v2.2M8 13.3v2.2M.5 8h2.2M13.3 8h2.2M2.7 2.7l1.6 1.6M11.7 11.7l1.6 1.6M2.7 13.3l1.6-1.6M11.7 4.3l1.6-1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
@@ -155,5 +158,18 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
   <script type="module" src="js/app.js"></script>
+  <script>
+    // Vercel Web Analytics (page views only, no cookies). The script exists only on
+    // Vercel, so it is skipped locally and in Docker to avoid a failed request.
+    (function () {
+      var host = location.hostname;
+      if (host === "localhost" || host === "127.0.0.1") return;
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      var s = document.createElement("script");
+      s.defer = true;
+      s.src = "/_vercel/insights/script.js";
+      document.head.appendChild(s);
+    })();
+  </script>
 </body>
 </html>

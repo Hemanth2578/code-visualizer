@@ -233,6 +233,9 @@ body, .pane, .player, .view, .transport, .tabs, select, .step-label, .algo-note,
 }
 
 .shortcuts { display: flex; gap: 14px; color: var(--header-muted); font-size: 12.5px; white-space: nowrap; }
+.header-link { color: var(--header-muted); font-size: 13px; text-decoration: none; white-space: nowrap; }
+.header-link:hover { color: var(--header-text); }
+.header-link:focus-visible { outline-color: #93c5fd; }
 kbd {
   display: inline-block;
   min-width: 20px;

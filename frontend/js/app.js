@@ -486,6 +486,15 @@ async function loadAlgorithms() {
     group.append(new Option(algorithm.name, algorithm.id));
   }
   dom.algorithm.append(...groups.values());
+  applyAlgorithmFromUrl();
+}
+
+/** Open /?algorithm=<id>, the link on each algorithm page, with that algorithm selected. */
+function applyAlgorithmFromUrl() {
+  const id = new URLSearchParams(location.search).get("algorithm");
+  if (!id || !algorithms.some((algorithm) => algorithm.id === id)) return;
+  dom.algorithm.value = id;
+  onAlgorithmChange();
 }
 
 /**

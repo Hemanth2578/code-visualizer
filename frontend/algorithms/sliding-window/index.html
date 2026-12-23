@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sliding Window Visualizer: Step Through Python Code</title>
+  <meta name="description" content="Watch a sliding window move across an array in Python. See how adding one value and dropping another keeps a running sum without re-adding every item.">
+  <link rel="canonical" href="https://code-visualizer-flame.vercel.app/algorithms/sliding-window/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Visualizer">
+  <meta property="og:title" content="Sliding Window Visualizer: Step Through Python Code">
+  <meta property="og:description" content="Watch a sliding window move across an array in Python. See how adding one value and dropping another keeps a running sum without re-adding every item.">
+  <meta property="og:url" content="https://code-visualizer-flame.vercel.app/algorithms/sliding-window/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:,">
+  <script>
+    // Same rule as the app: the saved choice, else the system setting.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("cv-theme"); } catch (e) {}
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/article.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Sliding Window in Python, step by step",
+  "description": "Watch a sliding window move across an array in Python. See how adding one value and dropping another keeps a running sum without re-adding every item.",
+  "url": "https://code-visualizer-flame.vercel.app/algorithms/sliding-window/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Code Visualizer",
+    "url": "https://code-visualizer-flame.vercel.app/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Code Visualizer",
+      "item": "https://code-visualizer-flame.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Algorithms",
+      "item": "https://code-visualizer-flame.vercel.app/algorithms/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Sliding Window",
+      "item": "https://code-visualizer-flame.vercel.app/algorithms/sliding-window/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Code Visualizer</a>
+    <nav aria-label="Main">
+      <a href="/algorithms/">Algorithms</a>
+      <a class="header-cta" href="/">Open the visualizer</a>
+    </nav>
+  </header>
+  <main class="article">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Sliding Window</span></nav>
+    <h1>Sliding Window in Python, step by step</h1>
+    <p class="lead">Sliding window keeps a running value for a fixed-size block of the list, here the sum of k consecutive numbers. When the block moves one step right, it adds the new element and subtracts the one that left, instead of adding all k again. That turns an O(n·k) scan into O(n).</p>
+    <p><a class="button" href="/?algorithm=sliding_window">Step through Sliding Window in the visualizer</a></p>
+
+    <h2>How Sliding Window works</h2>
+    <ol>
+      <li>Compute the sum of the first k elements. That is the first window, and also the best sum so far.</li>
+      <li>Move the right edge r one place to the right.</li>
+      <li>Add arr[r] to the window sum and subtract arr[r - k], the element that left the window.</li>
+      <li>Update the best sum if the new window beats it.</li>
+      <li>After the last position, best holds the largest sum of k consecutive elements.</li>
+    </ol>
+
+    <h2>Sliding Window time and space complexity</h2>
+    <table>
+      <thead><tr><th scope="col">Best case</th><th scope="col">Average case</th><th scope="col">Worst case</th><th scope="col">Space</th></tr></thead>
+      <tbody><tr><td>O(n)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr></tbody>
+    </table>
+    <p>For a window that keeps a running value; a window that stores its contents needs O(k) extra space.</p>
+
+    <h2>Sliding Window in Python</h2>
+    <p>This is the program the visualizer loads for Sliding Window. It runs on a small fixed input, so every step stays easy to follow.</p>
+    <pre><code>arr = [2, 1, 5, 1, 3, 2]
+k = 3
+window = sum(arr[:k])
+best = window
+for r in range(k, len(arr)):
+    window += arr[r] - arr[r - k]
+    best = max(best, window)
+print(best)</code></pre>
+
+    <h2>When to use Sliding Window</h2>
+    <p>Questions about contiguous subarrays or substrings of a fixed or bounded length, such as the maximum sum of k items in a row.</p>
+
+    <nav class="related" aria-label="Other algorithms">
+      <h2>More sorting &amp; searching algorithms</h2>
+      <ul>
+        <li><a href="/algorithms/bubble-sort/">Bubble Sort</a></li>
+        <li><a href="/algorithms/insertion-sort/">Insertion Sort</a></li>
+        <li><a href="/algorithms/merge-sort/">Merge Sort</a></li>
+        <li><a href="/algorithms/quick-sort/">Quick Sort</a></li>
+        <li><a href="/algorithms/binary-search/">Binary Search</a></li>
+        <li><a href="/algorithms/two-pointers/">Two Pointers</a></li>
+        <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
+        <li><a href="/algorithms/heap-sort/">Heap Sort</a></li>
+        <li><a href="/algorithms/counting-sort/">Counting Sort</a></li>
+        <li><a href="/algorithms/linear-search/">Linear Search</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <p>Code Visualizer steps through your own Python code and shows each step as arrays, tables, trees and call stacks. <a href="/">Open the visualizer</a>.</p>
+  </footer>
+</body>
+</html>

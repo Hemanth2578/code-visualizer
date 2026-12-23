@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algorithm Visualizers for Python Code</title>
+  <meta name="description" content="Step through sorting and searching algorithms in Python. Read how each one works, see its time and space complexity, and replay the code line by line.">
+  <link rel="canonical" href="https://code-visualizer-flame.vercel.app/algorithms/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Code Visualizer">
+  <meta property="og:title" content="Algorithm Visualizers for Python Code">
+  <meta property="og:description" content="Step through sorting and searching algorithms in Python. Read how each one works, see its time and space complexity, and replay the code line by line.">
+  <meta property="og:url" content="https://code-visualizer-flame.vercel.app/algorithms/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:,">
+  <script>
+    // Same rule as the app: the saved choice, else the system setting.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("cv-theme"); } catch (e) {}
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/article.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Code Visualizer",
+      "item": "https://code-visualizer-flame.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Algorithms",
+      "item": "https://code-visualizer-flame.vercel.app/algorithms/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Code Visualizer</a>
+    <nav aria-label="Main">
+      <a href="/algorithms/">Algorithms</a>
+      <a class="header-cta" href="/">Open the visualizer</a>
+    </nav>
+  </header>
+  <main class="article">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <span>Algorithms</span></nav>
+    <h1>Algorithm visualizers for Python code</h1>
+    <p class="lead">Pick an algorithm to read how it works, see its time and space complexity, and open a Python example you can step through line by line.</p>
+    <h2>Sorting &amp; searching</h2>
+    <ul class="index">
+      <li><a href="/algorithms/bubble-sort/">Bubble Sort</a> <span>Best O(n), average O(n²), worst O(n²)</span></li>
+      <li><a href="/algorithms/insertion-sort/">Insertion Sort</a> <span>Best O(n), average O(n²), worst O(n²)</span></li>
+      <li><a href="/algorithms/merge-sort/">Merge Sort</a> <span>Best O(n log n), average O(n log n), worst O(n log n)</span></li>
+      <li><a href="/algorithms/quick-sort/">Quick Sort</a> <span>Best O(n log n), average O(n log n), worst O(n²)</span></li>
+      <li><a href="/algorithms/binary-search/">Binary Search</a> <span>Best O(1), average O(log n), worst O(log n)</span></li>
+      <li><a href="/algorithms/two-pointers/">Two Pointers</a> <span>Best O(n), average O(n), worst O(n)</span></li>
+      <li><a href="/algorithms/sliding-window/">Sliding Window</a> <span>Best O(n), average O(n), worst O(n)</span></li>
+      <li><a href="/algorithms/selection-sort/">Selection Sort</a> <span>Best O(n²), average O(n²), worst O(n²)</span></li>
+      <li><a href="/algorithms/heap-sort/">Heap Sort</a> <span>Best O(n log n), average O(n log n), worst O(n log n)</span></li>
+      <li><a href="/algorithms/counting-sort/">Counting Sort</a> <span>Best O(n + k), average O(n + k), worst O(n + k)</span></li>
+      <li><a href="/algorithms/linear-search/">Linear Search</a> <span>Best O(1), average O(n), worst O(n)</span></li>
+    </ul>
+  </main>
+  <footer class="site-footer">
+    <p>Code Visualizer steps through your own Python code and shows each step as arrays, tables, trees and call stacks. <a href="/">Open the visualizer</a>.</p>
+  </footer>
+</body>
+</html>

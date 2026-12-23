@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick Sort Visualizer: Step Through Python Code</title>
+  <meta name="description" content="Step through quick sort in Python. Watch each partition move smaller values left of the pivot and larger ones right, then see both sides sorted recursively.">
+  <link rel="canonical" href="https://code-visualizer-flame.vercel.app/algorithms/quick-sort/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Code Visualizer">
+  <meta property="og:title" content="Quick Sort Visualizer: Step Through Python Code">
+  <meta property="og:description" content="Step through quick sort in Python. Watch each partition move smaller values left of the pivot and larger ones right, then see both sides sorted recursively.">
+  <meta property="og:url" content="https://code-visualizer-flame.vercel.app/algorithms/quick-sort/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:,">
+  <script>
+    // Same rule as the app: the saved choice, else the system setting.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("cv-theme"); } catch (e) {}
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/article.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Quick Sort in Python, step by step",
+  "description": "Step through quick sort in Python. Watch each partition move smaller values left of the pivot and larger ones right, then see both sides sorted recursively.",
+  "url": "https://code-visualizer-flame.vercel.app/algorithms/quick-sort/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Code Visualizer",
+    "url": "https://code-visualizer-flame.vercel.app/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Code Visualizer",
+      "item": "https://code-visualizer-flame.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Algorithms",
+      "item": "https://code-visualizer-flame.vercel.app/algorithms/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Quick Sort",
+      "item": "https://code-visualizer-flame.vercel.app/algorithms/quick-sort/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Code Visualizer</a>
+    <nav aria-label="Main">
+      <a href="/algorithms/">Algorithms</a>
+      <a class="header-cta" href="/">Open the visualizer</a>
+    </nav>
+  </header>
+  <main class="article">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Code Visualizer</a> / <a href="/algorithms/">Algorithms</a> / <span>Quick Sort</span></nav>
+    <h1>Quick Sort in Python, step by step</h1>
+    <p class="lead">Quick sort picks a pivot, moves smaller values to its left and larger values to its right, then sorts each side recursively. On average it takes O(n log n) time and sorts in place. A consistently bad pivot degrades it to O(n²).</p>
+    <p><a class="button" href="/?algorithm=quick_sort">Step through Quick Sort in the visualizer</a></p>
+
+    <h2>How Quick Sort works</h2>
+    <ol>
+      <li>Choose the last element of the range as the pivot.</li>
+      <li>Scan from the left and swap every value smaller than the pivot into a growing region at the start of the range.</li>
+      <li>Swap the pivot into the gap after that region. It is now in its final position.</li>
+      <li>Sort the part before the pivot and the part after it, each with the same steps.</li>
+    </ol>
+
+    <h2>Quick Sort time and space complexity</h2>
+    <table>
+      <thead><tr><th scope="col">Best case</th><th scope="col">Average case</th><th scope="col">Worst case</th><th scope="col">Space</th></tr></thead>
+      <tbody><tr><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td></tr></tbody>
+    </table>
+    <p>Worst case is a consistently bad pivot, such as a sorted input with a last-element pivot; the recursion stack then grows to O(n).</p>
+
+    <h2>Quick Sort in Python</h2>
+    <p>This is the program the visualizer loads for Quick Sort. It runs on a small fixed input, so every step stays easy to follow.</p>
+    <pre><code>def partition(arr, lo, hi):
+    pivot = arr[hi]
+    i = lo
+    for j in range(lo, hi):
+        if arr[j] &lt; pivot:
+            arr[i], arr[j] = arr[j], arr[i]
+            i += 1
+    arr[i], arr[hi] = arr[hi], arr[i]
+    return i
+
+
+def quick_sort(arr, lo, hi):
+    if lo &lt; hi:
+        p = partition(arr, lo, hi)
+        quick_sort(arr, lo, p - 1)
+        quick_sort(arr, p + 1, hi)
+
+
+arr = [5, 2, 9, 1, 7, 3]
+quick_sort(arr, 0, len(arr) - 1)
+print(arr)</code></pre>
+
+    <h2>When to use Quick Sort</h2>
+    <p>A common choice for sorting in memory, because it is fast on typical data and needs little extra space. With a last-element pivot an already sorted input is the worst case. Random or median-of-three pivots avoid it.</p>
+
+    <nav class="related" aria-label="Other algorithms">
+      <h2>More sorting &amp; searching algorithms</h2>
+      <ul>
+        <li><a href="/algorithms/bubble-sort/">Bubble Sort</a></li>
+        <li><a href="/algorithms/insertion-sort/">Insertion Sort</a></li>
+        <li><a href="/algorithms/merge-sort/">Merge Sort</a></li>
+        <li><a href="/algorithms/binary-search/">Binary Search</a></li>
+        <li><a href="/algorithms/two-pointers/">Two Pointers</a></li>
+        <li><a href="/algorithms/sliding-window/">Sliding Window</a></li>
+        <li><a href="/algorithms/selection-sort/">Selection Sort</a></li>
+        <li><a href="/algorithms/heap-sort/">Heap Sort</a></li>
+        <li><a href="/algorithms/counting-sort/">Counting Sort</a></li>
+        <li><a href="/algorithms/linear-search/">Linear Search</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <p>Code Visualizer steps through your own Python code and shows each step as arrays, tables, trees and call stacks. <a href="/">Open the visualizer</a>.</p>
+  </footer>
+</body>
+</html>

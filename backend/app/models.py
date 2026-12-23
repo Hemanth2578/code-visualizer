@@ -35,6 +35,20 @@ class Algorithm(BaseModel):
     example: str = ""
 
 
+class PageContent(BaseModel):
+    """The text of one algorithm's page, kept apart from the catalog so the
+    /api/algorithms payload does not change. The page's complexities and example
+    come from the catalog entry with the same id."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    # The meta description, which search results show under the title.
+    description: str = Field(min_length=110, max_length=160)
+    summary: str
+    how_it_works: list[str] = Field(min_length=3)
+    use_when: str
+
+
 class RunRequest(BaseModel):
     code: str
 
